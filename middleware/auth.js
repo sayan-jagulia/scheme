@@ -1,7 +1,8 @@
 const db = require('../config/db');
 
 function wantsJson(req) {
-  return req.path.startsWith('/api/') ||
+  const url = req.originalUrl || `${req.baseUrl || ''}${req.path || ''}`;
+  return url.startsWith('/api/') ||
     req.xhr ||
     (req.headers.accept || '').includes('application/json');
 }

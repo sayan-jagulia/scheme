@@ -12,7 +12,7 @@ const {
   suggest,
   getFilterOptions
 } = require('../services/schemes');
-const { findEligibleSchemes } = require('../services/eligibility');
+const { findEligibleSchemes, validateEligibilityInput } = require('../services/eligibility');
 
 function fail(res, status, message) {
   return res.status(status).json({ success: false, message });
@@ -105,6 +105,8 @@ router.post('/find', async (req, res) => {
     if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
       return fail(res, 400, 'Please provide your eligibility details.');
     }
+    const validation = validateEligibilityInput(req.body);
+    if (!validation.valid) return fail(res, 400, validation.message);
     const result = await findEligibleSchemes(req.body);
     res.json(result);
   } catch (error) {

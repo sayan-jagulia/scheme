@@ -210,22 +210,38 @@ an approval service.
 
 ## Vercel deployment
 
-1. Push the repository to GitHub.
-2. Import the repository in Vercel. The included `vercel.json` routes requests
-   to `api/index.js` and includes `views/`, `public/` and `db/`.
+- Production URL: <https://govscheme-finder.vercel.app>
+- Vercel project: `scheme-finder`
+- Serverless entry point: `api/index.js`
+
+1. Push the repository to GitHub. The Vercel Git integration deploys the
+   `main` branch.
+2. The included `vercel.json` routes requests to `api/index.js` and bundles
+   `views/`, `public/` and `db/`. `includeFiles` must be a single glob string
+   (the current Vercel config validator rejects an array with
+   `INVALID_VERCEL_CONFIG`).
 3. Add the environment variables from the table above in **Project → Settings →
    Environment Variables**. Use the production origin for `SITE_URL`, for
-   example `https://your-project.vercel.app`.
-4. Deploy. Because TiDB Cloud is reachable over the public internet, no VPC
-   setup is required; keep `DB_SSL=true`.
-5. Verify:
+   example `https://govscheme-finder.vercel.app`. Set `NODE_ENV=production`.
+4. Point the database variables at the TiDB cluster used by this project. The
+   original Vercel deployment was configured for an older Aiven database; those
+   values must be replaced or every API request will fail with `ENOTFOUND`.
+   Keep `DB_SSL=true` and `DB_SSL_REJECT_UNAUTHORIZED=false` until a CA
+   certificate is configured.
+5. Deploy. Because TiDB Cloud is reachable over the public internet, no VPC
+   setup is required.
+6. Verify:
    - `/api/health` returns `{"status":"OK","database":"connected"}`
    - `/api/schemes/stats` returns 44 schemes
    - `/`, `/form`, `/results` and a scheme detail page load
    - `/sitemap.xml` and `/robots.txt` use the production origin
    - Admin sign-in works at `/admin`
-6. Run `SMOKE_BASE_URL=https://your-project.vercel.app npm test` from a machine
-   with the production admin credentials in `.env`.
+7. Run `SMOKE_BASE_URL=https://govscheme-finder.vercel.app npm test` from a
+   machine with the production admin credentials in `.env`.
+
+`includeFiles` uses brace expansion (`"{views,public,db}/**"`). If Vercel
+changes the schema again, run `npx vercel deploy --temporary --yes` locally to
+validate `vercel.json` before pushing.
 
 Do not commit `.env`. Rotate any credential that has ever been pasted into a
 public issue, chat or commit.

@@ -243,6 +243,36 @@ const MATCH_COLUMNS = `
   s.application_url, s.source_url, s.eligibility_rules,
   c.name AS category_name, c.icon AS category_icon`;
 
+function validateEligibilityInput(body = {}) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { valid: false, message: 'Please provide your eligibility details.' };
+  }
+
+  const state = text(body.state);
+  if (!state || state.length > 80) {
+    return { valid: false, message: 'Please select a valid state.' };
+  }
+
+  const age = Number(body.age);
+  if (body.age === '' || body.age == null || !Number.isFinite(age) || age < 0 || age > 120) {
+    return { valid: false, message: 'Please enter an age between 0 and 120.' };
+  }
+
+  const gender = text(body.gender);
+  if (!['male', 'female', 'other'].includes(gender)) {
+    return { valid: false, message: 'Please select a valid gender.' };
+  }
+
+  if (body.income !== '' && body.income != null) {
+    const income = Number(body.income);
+    if (!Number.isFinite(income) || income < 0) {
+      return { valid: false, message: 'Annual income must be a non-negative number.' };
+    }
+  }
+
+  return { valid: true };
+}
+
 async function findEligibleSchemes(body) {
   const profile = normalizeProfile(body);
   const rows = await cache.remember('eligibility-catalogue', 60 * 1000, async () => {
@@ -288,4 +318,4 @@ async function findEligibleSchemes(body) {
   };
 }
 
-module.exports = { findEligibleSchemes, normalizeProfile, evaluateScheme };
+module.exports = { findEligibleSchemes, normalizeProfile, evaluateScheme, validateEligibilityInput };

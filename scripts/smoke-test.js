@@ -196,6 +196,29 @@ function assert(condition, message) {
     return `${body.eligible.length} eligible / ${body.potentiallyEligible.length} potential / ${body.notEligible.length} not eligible`;
   });
 
+  await check('invalid eligibility input is rejected', async () => {
+    const { status, body } = await request('/api/schemes/find', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ state: 'west bengal', age: 'not-a-number', gender: 'female' })
+    });
+    assert(status === 400, `expected 400, got ${status}`);
+    assert(body && body.success === false && body.message, 'expected a JSON validation error');
+    return body.message;
+  });
+
+  await check('security headers and unauthenticated admin API are safe', async () => {
+    const health = await request('/api/health');
+    assert(health.headers.get('content-security-policy'), 'CSP header missing');
+    assert(health.headers.get('x-content-type-options') === 'nosniff', 'nosniff header missing');
+    assert(!health.headers.get('x-powered-by'), 'x-powered-by should be disabled');
+
+    const admin = await request('/api/admin/schemes?limit=1');
+    assert(admin.status === 401, `expected 401, got ${admin.status}`);
+    assert(admin.body && admin.body.success === false, 'admin API did not return JSON 401');
+    return 'CSP, nosniff and JSON 401 verified';
+  });
+
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {
     await check('administrator login and read-only dashboard APIs respond', async () => {
       const login = await request('/api/admin/login', {
