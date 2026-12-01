@@ -3,153 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile - SchemeSeeker</title>
-  <meta name="description" content="View and update your SchemeSeeker profile details.">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20260729">
+  <title>Your profile — SchemeSeeker</title>
+  <meta name="description" content="Manage your SchemeSeeker account and the details used for eligibility checks.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b6b5e">
+  <link rel="canonical" href="{{SITE_URL}}/profile">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261202">
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-expand-lg">
+<body>
+<!-- @header -->
+
+<main id="main">
+  <section class="page-hero">
     <div class="container">
-      <a class="navbar-brand" href="/">
-        <i class="bi bi-search-heart"></i>
-        <span data-i18n="appName">SchemeSeeker</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <i class="bi bi-list" style="font-size: 1.5rem;"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-center">
-          <li class="nav-item">
-            <a class="nav-link" href="/" data-i18n="home"><i class="bi bi-house-door"></i> Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/form" data-i18n="findSchemes"><i class="bi bi-search"></i> Find Schemes</a>
-          </li>
-          <li class="nav-item ms-lg-2">
-            <div class="lang-switcher">
-              <button class="lang-btn active" data-lang="en">EN</button>
-              <button class="lang-btn" data-lang="bn">BN</button>
-            </div>
-          </li>
-        </ul>
-        <ul class="navbar-nav ms-lg-3" id="authNav"></ul>
-      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" data-i18n="home">Home</a><span class="separator">/</span><span class="current" data-i18n="profileTitle">Your profile</span>
+      </nav>
+      <h1 data-i18n="profileTitle">Your profile</h1>
+      <p data-i18n="profileSubtitle">Manage your account and the details used for future checks.</p>
     </div>
-  </nav>
+  </section>
 
-  <main class="container py-5">
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="card shadow-sm border-0 h-100">
-          <div class="card-body text-center py-5">
-            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 84px; height: 84px; font-size: 2rem;">
-              <i class="bi bi-person-circle"></i>
-            </div>
-            <h3 id="profileName" class="mb-2">Loading...</h3>
-            <p id="profileEmail" class="text-secondary mb-0">Loading...</p>
-          </div>
-        </div>
-      </div>
+  <section class="section">
+    <div class="container">
+      <div class="account-layout">
+        <aside class="account-nav" aria-label="Account navigation">
+          <a class="active" href="/profile"><i class="bi bi-person" aria-hidden="true"></i><span data-i18n="profile">Profile</span></a>
+          <a href="/saved"><i class="bi bi-bookmark" aria-hidden="true"></i><span data-i18n="saved">Saved schemes</span></a>
+          <a href="/form"><i class="bi bi-clipboard2-check" aria-hidden="true"></i><span data-i18n="navCheck">Check eligibility</span></a>
+          <a href="/results?browse=all"><i class="bi bi-grid" aria-hidden="true"></i><span data-i18n="navBrowse">Browse schemes</span></a>
+          <button class="btn btn-link text-start p-0 mt-2" type="button" data-auth-logout><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i><span data-i18n="signOut">Sign out</span></button>
+        </aside>
 
-      <div class="col-lg-8">
-        <div class="card shadow-sm border-0">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-grid gap-3">
+          <div class="account-panel">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
               <div>
-                <h4 class="mb-1">My Profile</h4>
-                <p class="text-secondary mb-0">Keep your details updated for better match results.</p>
+                <h2 class="h5 mb-1" data-i18n="personalDetails">Personal details</h2>
+                <p class="text-muted small mb-0" id="profileEmail">—</p>
               </div>
+              <span class="badge-soft badge-verified" id="profileMember"><i class="bi bi-person-check" aria-hidden="true"></i><span data-i18n="memberSince">Member since</span></span>
             </div>
 
-            <form id="profileForm">
+            <div id="profileAlert" class="alert d-none" role="alert"></div>
+
+            <form id="profileForm" novalidate>
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="name" class="form-label">Full Name</label>
-                  <input type="text" id="name" name="name" class="form-control" required>
+                  <label class="form-label" for="profileName"><span data-i18n="name">Full name</span> <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="profileName" name="name" maxlength="100" required>
                 </div>
-                <div class="col-md-6">
-                  <label for="email" class="form-label">Email Address</label>
-                  <input type="email" id="email" name="email" class="form-control" readonly>
+                <div class="col-md-3">
+                  <label class="form-label" for="profileAge" data-i18n="ageLabel">Age</label>
+                  <input type="number" class="form-control" id="profileAge" name="age" min="0" max="120" inputmode="numeric">
                 </div>
-                <div class="col-md-6">
-                  <label for="age" class="form-label">Age</label>
-                  <input type="number" id="age" name="age" class="form-control" min="0" max="120">
+                <div class="col-md-3">
+                  <label class="form-label" for="profileIncome" data-i18n="incomeLabel">Annual household income (₹)</label>
+                  <input type="number" class="form-control" id="profileIncome" name="annual_income" min="0" step="1" inputmode="numeric">
                 </div>
-                <div class="col-md-6">
-                  <label for="gender" class="form-label">Gender</label>
-                  <select id="gender" name="gender" class="form-select">
-                    <option value="">Select</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="other">Other</option>
+                <div class="col-md-4">
+                  <label class="form-label" for="profileGender" data-i18n="genderLabel">Gender</label>
+                  <select class="form-select" id="profileGender" name="gender" data-gender-select></select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="profileArea" data-i18n="areaLabel">Residence</label>
+                  <select class="form-select" id="profileArea" name="area">
+                    <option value="" data-i18n="preferNotSay">Prefer not to say</option>
+                    <option value="rural" data-i18n="rural">Rural</option>
+                    <option value="urban" data-i18n="urban">Urban</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="profileDisability" data-i18n="disabilityLabel">Disability status</label>
+                  <select class="form-select" id="profileDisability" name="disability">
+                    <option value="" data-i18n="preferNotSay">Prefer not to say</option>
+                    <option value="false" data-i18n="no">No</option>
+                    <option value="true" data-i18n="yes">Yes</option>
                   </select>
                 </div>
                 <div class="col-md-6">
-                  <label for="annual_income" class="form-label">Annual Income (Rs.)</label>
-                  <input type="number" id="annual_income" name="annual_income" class="form-control">
+                  <label class="form-label" for="profileOccupation" data-i18n="occupationLabel">Occupation</label>
+                  <select class="form-select" id="profileOccupation" name="occupation" data-occupation-select></select>
                 </div>
                 <div class="col-md-6">
-                  <label for="occupation" class="form-label">Occupation</label>
-                  <select id="occupation" name="occupation" class="form-select">
-                    <option value="">Select</option>
-                    <option value="farmer">Farmer</option>
-                    <option value="student">Student</option>
-                    <option value="unemployed">Unemployed</option>
-                    <option value="self_employed">Self Employed</option>
-                    <option value="private_sector">Private Sector</option>
-                    <option value="government">Government Employee</option>
-                    <option value="homemaker">Homemaker</option>
-                    <option value="retired">Retired</option>
-                    <option value="other">Other</option>
-                  </select>
+                  <label class="form-label" for="profileEducation" data-i18n="educationLabel">Education level</label>
+                  <select class="form-select" id="profileEducation" name="education_level" data-education-select></select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="profileCaste" data-i18n="casteLabel">Social category</label>
+                  <select class="form-select" id="profileCaste" name="caste_category" data-caste-select></select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="profileDistrict" data-i18n="district">District</label>
+                  <input type="text" class="form-control" id="profileDistrict" name="district" maxlength="100">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="profileState" data-i18n="stateLabel">State</label>
+                  <select class="form-select" id="profileState" name="state" data-state-select></select>
                 </div>
                 <div class="col-md-6">
-                  <label for="education_level" class="form-label">Education</label>
-                  <select id="education_level" name="education_level" class="form-select">
-                    <option value="">Select</option>
-                    <option value="none">No Formal</option>
-                    <option value="primary">Primary</option>
-                    <option value="8th">Class 8</option>
-                    <option value="10th">Class 10</option>
-                    <option value="12th">Class 12</option>
-                    <option value="graduate">Graduate</option>
-                    <option value="postgraduate">Postgraduate</option>
-                  </select>
-                </div>
-                <div class="col-md-6">
-                  <label for="caste_category" class="form-label">Caste Category</label>
-                  <select id="caste_category" name="caste_category" class="form-select">
-                    <option value="">Select</option>
-                    <option value="general">General</option>
-                    <option value="sc">SC</option>
-                    <option value="st">ST</option>
-                    <option value="obc">OBC</option>
-                    <option value="minority">Minority</option>
-                  </select>
-                </div>
-                <div class="col-12">
-                  <label for="district" class="form-label">District</label>
-                  <input type="text" id="district" name="district" class="form-control">
+                  <label class="form-label" for="profileBeneficiary" data-i18n="beneficiaryLabel">Beneficiary status</label>
+                  <select class="form-select" id="profileBeneficiary" name="beneficiary_status" data-beneficiary-select></select>
                 </div>
               </div>
+              <div class="d-flex justify-content-end mt-4">
+                <button class="btn btn-ss-primary" type="submit" id="profileSubmit">
+                  <i class="bi bi-check2 me-1" aria-hidden="true"></i><span data-i18n="updateProfile">Update profile</span>
+                </button>
+              </div>
+            </form>
+          </div>
 
-              <button type="submit" class="btn btn-primary mt-4">
-                <i class="bi bi-check-circle"></i> Save Changes
-              </button>
+          <div class="account-panel">
+            <h2 class="h5 mb-1" data-i18n="accountSecurity">Account security</h2>
+            <p class="text-muted small" data-i18n="secureNote">Your password is hashed. We never store Aadhaar or bank details.</p>
+            <div id="passwordAlert" class="alert d-none" role="alert"></div>
+            <form id="passwordForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label" for="currentPassword" data-i18n="currentPassword">Current password</label>
+                  <input type="password" class="form-control" id="currentPassword" name="currentPassword" autocomplete="current-password" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="newPassword" data-i18n="newPassword">New password</label>
+                  <input type="password" class="form-control" id="newPassword" name="newPassword" autocomplete="new-password" minlength="8" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="confirmNewPassword" data-i18n="confirmPassword">Confirm password</label>
+                  <input type="password" class="form-control" id="confirmNewPassword" name="confirmPassword" autocomplete="new-password" minlength="8" required>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-3">
+                <button class="btn btn-ss-outline" type="submit" id="passwordSubmit">
+                  <i class="bi bi-shield-lock me-1" aria-hidden="true"></i><span data-i18n="updatePassword">Update password</span>
+                </button>
+              </div>
             </form>
           </div>
         </div>
       </div>
     </div>
-  </main>
+  </section>
+</main>
 
-  <div class="toast-container"></div>
+<!-- @footer -->
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/main.js"></script>
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="/js/common.js?v=20261202"></script>
+<script src="/js/profile.js?v=20261202"></script>
 </body>
 </html>

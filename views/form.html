@@ -3,218 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eligibility Form - SchemeSeeker</title>
-  <meta name="description" content="Fill in your details to find government schemes you are eligible for.">
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20260729">
+  <title>Eligibility Checker — SchemeSeeker</title>
+  <meta name="description" content="Check your eligibility for Central and West Bengal government schemes. We ask only for state, age, gender, income, occupation, education, social category, area, disability and beneficiary status.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b6b5e">
+  <link rel="canonical" href="{{SITE_URL}}/form">
+  <meta property="og:title" content="Eligibility Checker — SchemeSeeker">
+  <meta property="og:description" content="Check your eligibility for Central and West Bengal government schemes in about two minutes.">
+  <meta property="og:url" content="{{SITE_URL}}/form">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261202">
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg">
-    <div class="container">
-      <a class="navbar-brand" href="/">
-        <i class="bi bi-search-heart"></i> SchemeSeeker
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <i class="bi bi-list" style="font-size: 1.5rem;"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-center">
-          <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-door"></i> Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/form"><i class="bi bi-search"></i> Find Schemes</a></li>
-          <li class="nav-item"><a class="nav-link" href="/results?browse=all"><i class="bi bi-grid"></i> All Schemes</a></li>
-          <li class="nav-item ms-lg-2">
-            <div class="lang-switcher">
-              <button class="lang-btn active" data-lang="en">EN</button>
-              <button class="lang-btn" data-lang="bn">BN</button>
-            </div>
-          </li>
-        </ul>
-        <ul class="navbar-nav ms-lg-3" id="authNav"></ul>
-      </div>
-    </div>
-  </nav>
+<!-- @header -->
 
-  <!-- Form Header -->
-  <section class="results-header">
+<main id="main">
+  <section class="page-hero">
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8">
-          <h1 class="text-white mb-2"><i class="bi bi-clipboard-check"></i> Eligibility Checker</h1>
-          <p class="text-white-50 mb-0">Fill in your details to find schemes you are eligible for</p>
-        </div>
-        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-          <a href="/results?browse=all" class="btn btn-outline-light">
-            <i class="bi bi-grid"></i> Browse All Schemes
-          </a>
-        </div>
-      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" data-i18n="home">Home</a><span class="separator">/</span><span class="current" data-i18n="formTitle">Eligibility checker</span>
+      </nav>
+      <h1 data-i18n="formTitle">Eligibility checker</h1>
+      <p data-i18n="formSubtitle">Tell us a few details. We use them only to match published scheme rules in your browser session.</p>
     </div>
   </section>
 
-  <!-- Form Section -->
-  <section class="form-section py-5">
+  <section class="section">
     <div class="container">
-      <div class="card form-card shadow-lg">
-        <div class="card-header bg-primary text-white">
-          <h4 class="mb-0"><i class="bi bi-person-lines-fill"></i> Personal Information</h4>
-        </div>
-        <div class="card-body p-4 p-md-5">
-          <form id="eligibilityForm">
-            <div class="row g-4">
-              <!-- Age -->
-              <div class="col-md-6">
-                <label for="age" class="form-label">
-                  <i class="bi bi-calendar text-primary"></i> Age <span class="text-danger">*</span>
-                </label>
-                <input type="number" class="form-control" id="age" name="age" min="0" max="120" required placeholder="Enter your age in years">
-                <div class="form-text">Your current age in years</div>
+      <div class="form-shell">
+        <div>
+          <div class="form-card">
+            <div class="d-flex align-items-start gap-3 mb-4">
+              <span class="stat-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span>
+              <div>
+                <h2 class="h5 mb-1" data-i18n="personalDetails">Your details</h2>
+                <p class="small-note mb-0" data-i18n="formIntro">Fields marked * are required. Optional fields improve the accuracy of the result.</p>
               </div>
+            </div>
 
-              <!-- Gender -->
-              <div class="col-md-6">
-                <label for="gender" class="form-label">
-                  <i class="bi bi-gender-ambiguous text-primary"></i> Gender <span class="text-danger">*</span>
-                </label>
-                <select class="form-select" id="gender" name="gender" required>
-                  <option value="" selected disabled>Select Gender</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <!-- Annual Income -->
-              <div class="col-md-6">
-                <label for="income" class="form-label">
-                  <i class="bi bi-currency-rupee text-primary"></i> Annual Family Income (Rs.)
-                </label>
-                <div class="input-group">
-                  <span class="input-group-text">Rs.</span>
-                  <input type="number" class="form-control" id="income" name="income" min="0" placeholder="e.g. 120000">
+            <form id="eligibilityForm" novalidate>
+              <div class="form-section">
+                <h3 class="form-section-title"><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-i18n="formSectionLocation">Location and identity</span></h3>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="state"><span data-i18n="stateLabel">State</span> <span class="req">*</span></label>
+                    <select class="form-select" id="state" name="state" required data-state-select>
+                      <option value="west bengal" selected>West Bengal</option>
+                    </select>
+                    <div class="form-text" data-i18n="stateHelp">Central schemes are available in every state. West Bengal schemes require West Bengal residency.</div>
+                    <div class="field-error" id="stateError" data-i18n="requiredField">This field is required.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="area" data-i18n="areaLabel">Residence</label>
+                    <select class="form-select" id="area" name="area">
+                      <option value="" selected data-i18n="preferNotSay">Prefer not to say</option>
+                      <option value="rural" data-i18n="rural">Rural</option>
+                      <option value="urban" data-i18n="urban">Urban</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="form-text">Total annual family income from all sources</div>
               </div>
 
-              <!-- Occupation -->
-              <div class="col-md-6">
-                <label for="occupation" class="form-label">
-                  <i class="bi bi-briefcase text-primary"></i> Occupation
-                </label>
-                <select class="form-select" id="occupation" name="occupation">
-                  <option value="all" selected>Any / Not Applicable</option>
-                  <option value="farmer">Farmer / Agriculture</option>
-                  <option value="student">Student</option>
-                  <option value="unemployed">Unemployed</option>
-                  <option value="self_employed">Self Employed / Business</option>
-                  <option value="street_vendor">Street Vendor / Hawker</option>
-                  <option value="artisan">Artisan / Craftsman</option>
-                  <option value="private_sector">Private Sector Employee</option>
-                  <option value="government">Government Employee</option>
-                  <option value="homemaker">Homemaker</option>
-                  <option value="retired">Retired / Pensioner</option>
-                  <option value="labourer">Daily Wage Labourer</option>
-                  <option value="other">Other</option>
-                </select>
+              <div class="form-section">
+                <h3 class="form-section-title"><i class="bi bi-person-vcard" aria-hidden="true"></i><span data-i18n="formSectionPersonal">Personal information</span></h3>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label" for="age"><span data-i18n="ageLabel">Age</span> <span class="req">*</span></label>
+                    <input type="number" class="form-control" id="age" name="age" min="0" max="120" inputmode="numeric" required placeholder="e.g. 32">
+                    <div class="form-text" data-i18n="ageHelp">Your current age in years.</div>
+                    <div class="field-error" id="ageError" data-i18n="invalidAge">Enter an age between 0 and 120.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="gender"><span data-i18n="genderLabel">Gender</span> <span class="req">*</span></label>
+                    <select class="form-select" id="gender" name="gender" required>
+                      <option value="" selected disabled data-i18n="selectGender">Select gender</option>
+                      <option value="male" data-i18n="male">Male</option>
+                      <option value="female" data-i18n="female">Female</option>
+                      <option value="other" data-i18n="other">Other</option>
+                    </select>
+                    <div class="field-error" id="genderError" data-i18n="requiredField">This field is required.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="income" data-i18n="incomeLabel">Annual household income (₹)</label>
+                    <input type="number" class="form-control" id="income" name="income" min="0" step="1" inputmode="numeric" placeholder="e.g. 120000">
+                    <div class="form-text" data-i18n="incomeHelp">Leave blank if you are not sure.</div>
+                    <div class="field-error" id="incomeError" data-i18n="invalidIncome">Enter a valid income amount or leave it blank.</div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Education Level -->
-              <div class="col-md-6">
-                <label for="education" class="form-label">
-                  <i class="bi bi-book text-primary"></i> Education Level
-                </label>
-                <select class="form-select" id="education" name="education">
-                  <option value="all" selected>Any</option>
-                  <option value="none">No Formal Education</option>
-                  <option value="primary">Primary (Class 1-5)</option>
-                  <option value="5th">Class 5 Pass</option>
-                  <option value="8th">Class 8 Pass</option>
-                  <option value="10th">Class 10 / Matriculation</option>
-                  <option value="11th">Class 11 / Higher Secondary</option>
-                  <option value="12th">Class 12 / Higher Secondary</option>
-                  <option value="graduate">Graduate / Bachelor's Degree</option>
-                  <option value="postgraduate">Postgraduate / Master's Degree</option>
-                  <option value="phd">PhD / Doctoral</option>
-                </select>
+              <div class="form-section">
+                <h3 class="form-section-title"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="formSectionSocio">Work, education and community</span></h3>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="occupation" data-i18n="occupationLabel">Occupation</label>
+                    <select class="form-select" id="occupation" name="occupation" data-occupation-select>
+                      <option value="" selected data-i18n="selectOccupation">Select occupation</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="education" data-i18n="educationLabel">Education level</label>
+                    <select class="form-select" id="education" name="education" data-education-select>
+                      <option value="" selected data-i18n="selectEducation">Select education level</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="caste" data-i18n="casteLabel">Social category</label>
+                    <select class="form-select" id="caste" name="caste" data-caste-select>
+                      <option value="" selected data-i18n="selectCaste">Select social category</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="beneficiaryStatus" data-i18n="beneficiaryLabel">Beneficiary status</label>
+                    <select class="form-select" id="beneficiaryStatus" name="beneficiaryStatus" data-beneficiary-select>
+                      <option value="" selected data-i18n="preferNotSay">Prefer not to say</option>
+                    </select>
+                    <div class="form-text" data-i18n="beneficiaryHelp">Optional. Helps highlight schemes for farmers, students, workers, seniors and others.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="disability" data-i18n="disabilityLabel">Disability status</label>
+                    <select class="form-select" id="disability" name="disability">
+                      <option value="" selected data-i18n="preferNotSay">Prefer not to say</option>
+                      <option value="false" data-i18n="no">No</option>
+                      <option value="true" data-i18n="yes">Yes</option>
+                    </select>
+                    <div class="form-text" data-i18n="disabilityHelp">Select yes only if you have a disability certificate or a recognised disability.</div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Caste Category -->
-              <div class="col-md-6">
-                <label for="caste" class="form-label">
-                  <i class="bi bi-people text-primary"></i> Caste Category
-                </label>
-                <select class="form-select" id="caste" name="caste">
-                  <option value="all" selected>General / All Categories</option>
-                  <option value="sc">Scheduled Caste (SC)</option>
-                  <option value="st">Scheduled Tribe (ST)</option>
-                  <option value="obc">Other Backward Classes (OBC)</option>
-                  <option value="minority">Minority Community</option>
-                </select>
+              <div class="form-note mt-4">
+                <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                <div>
+                  <strong class="d-block mb-1" data-i18n="formPrivacyTitle">Your privacy</strong>
+                  <span data-i18n="formPrivacyText">We do not ask for Aadhaar, bank account, card or password details. Answers are used for this eligibility check and are not stored as a public profile.</span>
+                </div>
               </div>
 
-              <!-- State -->
-              <div class="col-12">
-                <label for="state" class="form-label">
-                  <i class="bi bi-geo-alt text-primary"></i> State
-                </label>
-                <select class="form-select" id="state" name="state">
-                  <option value="west bengal" selected>West Bengal</option>
-                  <option value="all">All India (Central Schemes Only)</option>
-                </select>
-                <div class="form-text">Currently focused on West Bengal. Select "All India" for Central Government schemes only.</div>
+              <div id="formAlert" class="alert alert-danger mt-3 d-none" role="alert"></div>
+
+              <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+                <button type="reset" class="btn btn-ss-outline" id="resetBtn"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i><span data-i18n="reset">Reset</span></button>
+                <button type="submit" class="btn btn-ss-primary btn-lg" id="submitBtn">
+                  <i class="bi bi-search me-1" aria-hidden="true"></i><span data-i18n="submitCheck">Check my eligibility</span>
+                </button>
               </div>
-            </div>
-
-            <div class="d-grid gap-3 d-md-flex justify-content-md-center mt-5">
-              <button type="submit" class="btn btn-success btn-lg px-5">
-                <i class="bi bi-search"></i> Find Eligible Schemes
-              </button>
-              <button type="reset" class="btn btn-outline-secondary btn-lg">
-                <i class="bi bi-arrow-counterclockwise"></i> Reset
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <!-- Quick Tips -->
-      <div class="card mt-4 border-info border-2">
-        <div class="card-body">
-          <h5 class="text-info mb-3"><i class="bi bi-lightbulb"></i> Tips for Best Results</h5>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <ul class="list-unstyled mb-0">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Enter accurate income details for correct eligibility matching</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Select your correct caste category for reservation-based schemes</li>
-              </ul>
-            </div>
-            <div class="col-md-6">
-              <ul class="list-unstyled mb-0">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Students should select "Student" as occupation</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Leave income blank if not sure - we'll show all income-based schemes</li>
-              </ul>
-            </div>
+            </form>
           </div>
         </div>
+
+        <aside aria-label="Help and privacy">
+          <div class="side-card">
+            <h2><i class="bi bi-info-circle me-1 text-ss-teal" aria-hidden="true"></i><span data-i18n="formWhyTitle">Why we ask</span></h2>
+            <p data-i18n="formWhyText">Each field maps to a published eligibility rule such as age, income, gender, education, social category, area or disability.</p>
+          </div>
+          <div class="side-card">
+            <h2><i class="bi bi-list-check me-1 text-ss-teal" aria-hidden="true"></i><span data-i18n="formSideTitle">What happens next</span></h2>
+            <p data-i18n="formSideText">You will see three groups: eligible, potentially eligible and not eligible. Each card explains the reasons and links to the official source.</p>
+          </div>
+          <div class="side-card">
+            <h2><i class="bi bi-lightbulb me-1 text-ss-teal" aria-hidden="true"></i><span data-i18n="formTipTitle">Tips</span></h2>
+            <div class="checklist">
+              <div class="check-item"><i class="bi bi-check2" aria-hidden="true"></i><span data-i18n="formTip1">Enter your age accurately for age-limited schemes.</span></div>
+              <div class="check-item"><i class="bi bi-check2" aria-hidden="true"></i><span data-i18n="formTip2">Choose “Student” if you are currently studying.</span></div>
+              <div class="check-item"><i class="bi bi-check2" aria-hidden="true"></i><span data-i18n="formTip3">Select your social category only if you hold a valid certificate.</span></div>
+              <div class="check-item"><i class="bi bi-check2" aria-hidden="true"></i><span data-i18n="formTip4">Leave income blank if you do not know it; the result will show what is missing.</span></div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- Footer -->
-  <footer class="footer mt-auto">
-    <div class="container">
-      <div class="footer-bottom">
-        <p class="mb-0">&copy; 2026 SchemeSeeker. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+<!-- @footer -->
 
-  <div class="toast-container"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/main.js"></script>
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="/js/common.js?v=20261202"></script>
+<script src="/js/form.js?v=20261202"></script>
 </body>
 </html>

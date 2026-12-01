@@ -3,413 +3,409 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard - SchemeSeeker</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20260729">
-  <style>
-    .admin-wrapper { display: flex; min-height: 100vh; }
-    .admin-sidebar {
-      width: 260px;
-      background: white;
-      border-right: 1px solid var(--border);
-      position: fixed;
-      height: 100vh;
-      overflow-y: auto;
-      z-index: 1000;
-    }
-    .admin-main {
-      margin-left: 260px;
-      flex: 1;
-      padding: 2rem;
-      background: var(--body-bg);
-      min-height: 100vh;
-    }
-    .sidebar-brand {
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .sidebar-brand h4 { font-weight: 800; color: var(--primary); margin: 0; }
-    .sidebar-nav { list-style: none; padding: 1rem; }
-    .sidebar-nav li { margin-bottom: 0.25rem; }
-    .sidebar-nav a {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      border-radius: 0.5rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .sidebar-nav a:hover, .sidebar-nav a.active {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-    .sidebar-nav a i { font-size: 1.125rem; }
-    .admin-topbar {
-      background: white;
-      border-radius: 0.75rem;
-      padding: 1rem 1.5rem;
-      margin-bottom: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    @media (max-width: 991px) {
-      .admin-sidebar { width: 100%; position: relative; height: auto; }
-      .admin-main { margin-left: 0; }
-      .admin-wrapper { flex-direction: column; }
-    }
-  </style>
+  <title>Admin dashboard — SchemeSeeker</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b6b5e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261202">
 </head>
-<body>
-  <div class="admin-wrapper">
-    <!-- Sidebar -->
-    <aside class="admin-sidebar">
-      <div class="sidebar-brand">
-        <i class="bi bi-shield-lock text-primary" style="font-size: 1.5rem;"></i>
-        <h4>Admin Panel</h4>
-      </div>
-      <ul class="sidebar-nav">
-        <li><a href="#" class="active" onclick="showDashboard(); return false;"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
-        <li><a href="#" onclick="showSchemes(); return false;"><i class="bi bi-grid"></i> All Schemes</a></li>
-        <li><a href="#" onclick="showAddSchemeModal(); return false;"><i class="bi bi-plus-circle"></i> Add Scheme</a></li>
-        <li><a href="#" onclick="showUsers(); return false;"><i class="bi bi-people"></i> Users</a></li>
-        <li><hr style="margin: 1rem 0;"></li>
-        <li><a href="/" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View Site</a></li>
-        <li><a href="#" onclick="adminLogout(); return false;" class="text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
-      </ul>
-    </aside>
+<body class="admin-body">
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="/admin/dashboard">
+      <span class="brand-mark" aria-hidden="true"><i class="bi bi-compass"></i></span>
+      <span><strong>SchemeSeeker</strong><small>Administration</small></span>
+    </a>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <button type="button" class="active" data-admin-view="overview"><i class="bi bi-speedometer2" aria-hidden="true"></i>Overview</button>
+      <button type="button" data-admin-view="schemes"><i class="bi bi-collection" aria-hidden="true"></i>Schemes</button>
+      <button type="button" data-admin-view="queue"><i class="bi bi-patch-check" aria-hidden="true"></i>Verification queue <span class="badge text-bg-warning ms-auto" id="queueBadge" hidden></span></button>
+      <button type="button" data-admin-view="pending"><i class="bi bi-inbox" aria-hidden="true"></i>Pending updates <span class="badge text-bg-warning ms-auto" id="pendingBadge" hidden></span></button>
+      <button type="button" data-admin-view="users"><i class="bi bi-people" aria-hidden="true"></i>Citizen accounts</button>
+      <button type="button" data-admin-view="audit"><i class="bi bi-clock-history" aria-hidden="true"></i>Audit history</button>
+    </nav>
+    <div class="admin-sidebar-foot">
+      <a href="/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>View public site</a>
+      <a href="#" data-admin-logout><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Sign out</a>
+      <div class="mt-2 px-2" id="adminSidebarUser"></div>
+    </div>
+  </aside>
 
-    <!-- Main Content -->
-    <main class="admin-main">
-      <div class="admin-topbar">
-        <h5 class="mb-0">Dashboard Overview</h5>
-        <div class="d-flex align-items-center gap-3">
-          <span class="text-secondary"><i class="bi bi-calendar"></i> <span id="currentDate"></span></span>
-          <a href="/" class="btn btn-sm btn-outline-primary" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Visit Site</a>
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <h1 id="adminViewTitle">Overview</h1>
+      <div class="admin-user">
+        <span class="badge-soft badge-verified" id="adminRoleBadge"><i class="bi bi-shield-lock" aria-hidden="true"></i><span id="adminRoleLabel">Admin</span></span>
+        <span id="adminUserName">—</span>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <section class="admin-view active" data-view-panel="overview" aria-labelledby="overviewHeading">
+        <h2 class="visually-hidden" id="overviewHeading">Overview</h2>
+        <div class="admin-stat-grid">
+          <div class="admin-stat"><div class="label">Total scheme records</div><div class="value" id="statTotalSchemes">—</div><div class="hint" id="statActiveSchemes">—</div></div>
+          <div class="admin-stat"><div class="label">Verified</div><div class="value" id="statVerified">—</div><div class="hint" id="statPartial">—</div></div>
+          <div class="admin-stat"><div class="label">Review due</div><div class="value" id="statReviewDue">—</div><div class="hint" id="statStale">—</div></div>
+          <div class="admin-stat"><div class="label">Citizen accounts</div><div class="value" id="statUsers">—</div><div class="hint" id="statSaves">—</div></div>
         </div>
-      </div>
-
-      <div id="adminDashboard">
-        <!-- Dashboard content loaded by JS -->
-      </div>
-    </main>
-  </div>
-
-  <!-- Add Scheme Modal -->
-  <div class="modal fade" id="addSchemeModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title"><i class="bi bi-plus-circle"></i> Add New Scheme</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="admin-stat-grid">
+          <div class="admin-stat"><div class="label">Central schemes</div><div class="value" id="statCentral">—</div></div>
+          <div class="admin-stat"><div class="label">West Bengal schemes</div><div class="value" id="statState">—</div></div>
+          <div class="admin-stat"><div class="label">Pending updates</div><div class="value" id="statPending">—</div></div>
+          <div class="admin-stat"><div class="label">Unverified</div><div class="value" id="statUnverified">—</div></div>
         </div>
-        <div class="modal-body">
-          <form id="addSchemeForm">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label">Scheme Name</label>
-                <input type="text" class="form-control" name="name" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Category</label>
-                <select class="form-select" name="category_id" required>
-                  <option value="1">Farmers</option>
-                  <option value="2">Women</option>
-                  <option value="3">Students</option>
-                  <option value="4">Health</option>
-                  <option value="5">Senior Citizens</option>
-                  <option value="6">Employment</option>
-                  <option value="7">Housing</option>
-                </select>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Scope</label>
-                <select class="form-select" name="scope" required>
-                  <option value="central">Central</option>
-                  <option value="state">State</option>
-                </select>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Application URL</label>
-                <input type="url" class="form-control" name="application_url" placeholder="https://">
-              </div>
-              <div class="col-12">
-                <label class="form-label">Description</label>
-                <textarea class="form-control" name="description" rows="3" required></textarea>
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Min Age</label>
-                <input type="number" class="form-control" name="min_age" value="0" min="0">
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Max Age</label>
-                <input type="number" class="form-control" name="max_age" value="120" min="0">
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Gender</label>
-                <select class="form-select" name="gender">
-                  <option value="all">All</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Max Income (Rs.)</label>
-                <input type="number" class="form-control" name="max_income" placeholder="Optional">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Occupation</label>
-                <select class="form-select" name="occupation">
-                  <option value="all">All</option>
-                  <option value="farmer">Farmer</option>
-                  <option value="student">Student</option>
-                  <option value="unemployed">Unemployed</option>
-                  <option value="self_employed">Self Employed</option>
-                  <option value="street_vendor">Street Vendor</option>
-                  <option value="artisan">Artisan</option>
-                </select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Education</label>
-                <select class="form-select" name="education_level">
-                  <option value="all">All</option>
-                  <option value="none">None</option>
-                  <option value="5th">Class 5</option>
-                  <option value="8th">Class 8</option>
-                  <option value="10th">Class 10</option>
-                  <option value="12th">Class 12</option>
-                  <option value="graduate">Graduate</option>
-                </select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Caste</label>
-                <select class="form-select" name="caste_category">
-                  <option value="all">All</option>
-                  <option value="sc">SC</option>
-                  <option value="st">ST</option>
-                  <option value="obc">OBC</option>
-                  <option value="minority">Minority</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label class="form-label">Benefits</label>
-                <textarea class="form-control" name="benefit_details" rows="3" required></textarea>
-              </div>
-              <div class="col-12">
-                <label class="form-label">Documents Required</label>
-                <textarea class="form-control" name="documents_required" rows="2" required></textarea>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <h2>Schemes by category</h2>
+              <div class="table-responsive">
+                <table class="table admin-table align-middle mb-0">
+                  <thead><tr><th scope="col">Category</th><th scope="col" class="text-end">Schemes</th></tr></thead>
+                  <tbody id="categoryStats"><tr><td colspan="2" class="admin-empty">Loading…</td></tr></tbody>
+                </table>
               </div>
             </div>
-          </form>
+          </div>
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <h2>Recent changes</h2>
+              <div id="recentHistory"><p class="admin-empty">Loading…</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view-panel="schemes" aria-labelledby="schemesHeading">
+        <h2 class="visually-hidden" id="schemesHeading">Schemes</h2>
+        <div class="admin-card">
+          <div class="admin-toolbar">
+            <input class="form-control" style="max-width:260px" type="search" id="adminSchemeSearch" placeholder="Search name, department or slug" aria-label="Search schemes">
+            <select class="form-select" style="max-width:150px" id="adminScopeFilter" aria-label="Filter by level">
+              <option value="">All levels</option><option value="central">Central</option><option value="state">West Bengal</option>
+            </select>
+            <select class="form-select" style="max-width:160px" id="adminStatusFilter" aria-label="Filter by scheme status">
+              <option value="">All statuses</option>
+              <option value="active">Active</option><option value="closed">Closed</option><option value="announced">Announced</option>
+              <option value="replaced">Replaced</option><option value="suspended">Suspended</option><option value="discontinued">Discontinued</option>
+            </select>
+            <select class="form-select" style="max-width:180px" id="adminVerificationFilter" aria-label="Filter by verification">
+              <option value="">All verification</option>
+              <option value="verified">Verified</option><option value="partially_verified">Partially verified</option>
+              <option value="unverified">Unverified</option><option value="stale">Stale</option>
+            </select>
+            <select class="form-select" style="max-width:140px" id="adminActiveFilter" aria-label="Filter by publication">
+              <option value="">All records</option><option value="1">Published</option><option value="0">Unpublished</option>
+            </select>
+            <select class="form-select" style="max-width:190px" id="adminCategoryFilter" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <button class="btn btn-ss-outline" type="button" id="adminRefreshSchemes"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+            <button class="btn btn-ss-primary ms-auto" type="button" id="newSchemeBtn"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New scheme</button>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-muted small" id="schemesCount">—</span>
+            <span class="text-muted small">All changes are recorded in the audit trail.</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">Scheme</th><th scope="col">Level</th><th scope="col">Status</th><th scope="col">Verification</th>
+                  <th scope="col">Last verified</th><th scope="col">Next review</th><th scope="col">Published</th><th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="schemesTable"><tr><td colspan="8" class="admin-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="text-muted small" id="schemesPageInfo"></div>
+            <div class="d-flex gap-1" id="schemesPagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view-panel="queue" aria-labelledby="queueHeading">
+        <h2 class="visually-hidden" id="queueHeading">Verification queue</h2>
+        <div class="admin-card">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div>
+              <h2>Records due for review</h2>
+              <p class="text-muted small mb-0">Records that are stale, unverified, past their next review date, or last verified more than 180 days ago.</p>
+            </div>
+            <button class="btn btn-ss-outline btn-sm" type="button" id="refreshQueue"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead><tr><th scope="col">Scheme</th><th scope="col">Level</th><th scope="col">Verification</th><th scope="col">Last verified</th><th scope="col">Next review</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="queueTable"><tr><td colspan="6" class="admin-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view-panel="pending" aria-labelledby="pendingHeading">
+        <h2 class="visually-hidden" id="pendingHeading">Pending updates</h2>
+        <div class="admin-card">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div>
+              <h2>Pending source-change reviews</h2>
+              <p class="text-muted small mb-0">Automated checks that found changed source content require a human decision.</p>
+            </div>
+            <button class="btn btn-ss-outline btn-sm" type="button" id="refreshPending"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead><tr><th scope="col">Scheme</th><th scope="col">Change type</th><th scope="col">Old data</th><th scope="col">New data</th><th scope="col">Created</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="pendingTable"><tr><td colspan="6" class="admin-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view-panel="users" aria-labelledby="usersHeading">
+        <h2 class="visually-hidden" id="usersHeading">Citizen accounts</h2>
+        <div class="admin-card">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div>
+              <h2>Citizen accounts</h2>
+              <p class="text-muted small mb-0">Account details are shown for support purposes. No passwords or Aadhaar numbers are stored.</p>
+            </div>
+            <button class="btn btn-ss-outline btn-sm" type="button" id="refreshUsers"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Age</th><th scope="col">Gender</th><th scope="col">District</th><th scope="col">State</th><th scope="col">Joined</th></tr></thead>
+              <tbody id="usersTable"><tr><td colspan="7" class="admin-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-view-panel="audit" aria-labelledby="auditHeading">
+        <h2 class="visually-hidden" id="auditHeading">Audit history</h2>
+        <div class="admin-card">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div>
+              <h2>Audit history</h2>
+              <p class="text-muted small mb-0">Every create, update, verification and deletion with old and new values.</p>
+            </div>
+            <button class="btn btn-ss-outline btn-sm" type="button" id="refreshAudit"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead><tr><th scope="col">When</th><th scope="col">Administrator</th><th scope="col">Action</th><th scope="col">Scheme</th><th scope="col">Changed fields</th><th scope="col">Note</th></tr></thead>
+              <tbody id="auditTable"><tr><td colspan="6" class="admin-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade admin-modal" id="schemeModal" tabindex="-1" aria-labelledby="schemeModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <form id="schemeForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="schemeModalTitle">New scheme</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="schemeFormAlert" class="alert alert-danger d-none" role="alert"></div>
+          <input type="hidden" id="schemeId">
+
+          <div class="admin-form-section">
+            <h3>Identity</h3>
+            <div class="row g-2">
+              <div class="col-md-8"><label class="form-label" for="schemeName">Scheme name *</label><input class="form-control" id="schemeName" required maxlength="255"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeSlug">URL slug</label><input class="form-control" id="schemeSlug" maxlength="190" placeholder="auto-generated from name"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeShortName">Short name</label><input class="form-control" id="schemeShortName" maxlength="120"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeNameHi">Name (Hindi)</label><input class="form-control" id="schemeNameHi" maxlength="255"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeNameBn">Name (Bengali)</label><input class="form-control" id="schemeNameBn" maxlength="255"></div>
+              <div class="col-12"><label class="form-label" for="schemeDescription">Description *</label><textarea class="form-control" id="schemeDescription" rows="3" required></textarea></div>
+              <div class="col-md-6"><label class="form-label" for="schemeDescriptionHi">Description (Hindi)</label><textarea class="form-control" id="schemeDescriptionHi" rows="2"></textarea></div>
+              <div class="col-md-6"><label class="form-label" for="schemeDescriptionBn">Description (Bengali)</label><textarea class="form-control" id="schemeDescriptionBn" rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="admin-form-section">
+            <h3>Department and classification</h3>
+            <div class="row g-2">
+              <div class="col-md-8"><label class="form-label" for="schemeDepartment">Department *</label><input class="form-control" id="schemeDepartment" required maxlength="255"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeDepartmentHi">Department (Hindi)</label><input class="form-control" id="schemeDepartmentHi" maxlength="255"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeDepartmentBn">Department (Bengali)</label><input class="form-control" id="schemeDepartmentBn" maxlength="255"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeCategory">Category *</label><select class="form-select" id="schemeCategory" required></select></div>
+              <div class="col-md-2"><label class="form-label" for="schemeScope">Level *</label><select class="form-select" id="schemeScope"><option value="central">Central</option><option value="state">West Bengal</option></select></div>
+              <div class="col-md-2"><label class="form-label" for="schemeState">State</label><select class="form-select" id="schemeState"></select></div>
+              <div class="col-md-6"><label class="form-label" for="schemeBeneficiaryTypes">Beneficiary types (comma-separated)</label><input class="form-control" id="schemeBeneficiaryTypes" placeholder="Women, Homemakers, Low-income households"></div>
+              <div class="col-md-6"><label class="form-label" for="schemeTags">Tags (comma-separated)</label><input class="form-control" id="schemeTags" placeholder="women, income support"></div>
+            </div>
+          </div>
+
+          <div class="admin-form-section">
+            <h3>Eligibility</h3>
+            <div class="row g-2">
+              <div class="col-12"><label class="form-label" for="schemeEligibilitySummary">Eligibility summary</label><textarea class="form-control" id="schemeEligibilitySummary" rows="2"></textarea></div>
+              <div class="col-12"><label class="form-label" for="schemeEligibilityDetails">Eligibility details</label><textarea class="form-control" id="schemeEligibilityDetails" rows="3"></textarea></div>
+              <div class="col-md-3"><label class="form-label" for="schemeMinAge">Minimum age</label><input type="number" class="form-control" id="schemeMinAge" min="0" max="120" value="0"></div>
+              <div class="col-md-3"><label class="form-label" for="schemeMaxAge">Maximum age</label><input type="number" class="form-control" id="schemeMaxAge" min="0" max="120" value="120"></div>
+              <div class="col-md-3"><label class="form-label" for="schemeGender">Gender</label><select class="form-select" id="schemeGender"><option value="all">All</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeMaxIncome">Maximum annual income (₹)</label><input type="number" class="form-control" id="schemeMaxIncome" min="0" step="1"></div>
+              <div class="col-md-3"><label class="form-label" for="schemeOccupation">Occupation</label><select class="form-select" id="schemeOccupation"></select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeEducation">Education</label><select class="form-select" id="schemeEducation"></select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeCaste">Social category</label><select class="form-select" id="schemeCaste"></select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeArea">Residence</label><select class="form-select" id="schemeArea"><option value="all">All</option><option value="rural">Rural</option><option value="urban">Urban</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="schemeBeneficiaryStatus">Beneficiary status tags (comma-separated)</label><input class="form-control" id="schemeBeneficiaryStatus" placeholder="woman, homemaker"></div>
+              <div class="col-md-6 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="schemeDisability"><label class="form-check-label" for="schemeDisability">Disability certificate required</label></div></div>
+              <div class="col-md-6"><label class="form-label" for="schemeRulesExtra">Additional eligibility conditions (one per line)</label><textarea class="form-control" id="schemeRulesExtra" rows="3"></textarea></div>
+              <div class="col-md-6"><label class="form-label" for="schemeRulesExclude">Excluded states (comma-separated)</label><input class="form-control" id="schemeRulesExclude" placeholder="e.g. West Bengal"></div>
+            </div>
+          </div>
+
+          <div class="admin-form-section">
+            <h3>Benefits, documents and application</h3>
+            <div class="row g-2">
+              <div class="col-12"><label class="form-label" for="schemeBenefitsSummary">Benefits summary</label><textarea class="form-control" id="schemeBenefitsSummary" rows="2" maxlength="600"></textarea></div>
+              <div class="col-12"><label class="form-label" for="schemeBenefitDetails">Benefit details</label><textarea class="form-control" id="schemeBenefitDetails" rows="3"></textarea></div>
+              <div class="col-md-4"><label class="form-label" for="schemeBenefitFrequency">Benefit frequency</label><input class="form-control" id="schemeBenefitFrequency" maxlength="100"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeBenefitDuration">Benefit duration</label><input class="form-control" id="schemeBenefitDuration" maxlength="140"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeDeadline">Deadline</label><input class="form-control" id="schemeDeadline" maxlength="160"></div>
+              <div class="col-12"><label class="form-label" for="schemeDocuments">Documents required (comma-separated)</label><input class="form-control" id="schemeDocuments" placeholder="EPIC/voter card, Aadhaar card, Bank passbook"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeApplicationMode">Application mode</label><input class="form-control" id="schemeApplicationMode" maxlength="120"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeApplicationUrl">Application URL</label><input type="url" class="form-control" id="schemeApplicationUrl" maxlength="500"></div>
+              <div class="col-md-4"><label class="form-label" for="schemeSourceUrl">Official source URL *</label><input type="url" class="form-control" id="schemeSourceUrl" maxlength="500" required></div>
+              <div class="col-12"><label class="form-label" for="schemeApplicationProcess">Application process</label><textarea class="form-control" id="schemeApplicationProcess" rows="2"></textarea></div>
+              <div class="col-md-6"><label class="form-label" for="schemeOnlineProcess">Online process</label><textarea class="form-control" id="schemeOnlineProcess" rows="2"></textarea></div>
+              <div class="col-md-6"><label class="form-label" for="schemeOfflineProcess">Offline process</label><textarea class="form-control" id="schemeOfflineProcess" rows="2"></textarea></div>
+              <div class="col-12"><label class="form-label" for="schemeSelectionProcess">Selection process</label><textarea class="form-control" id="schemeSelectionProcess" rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="admin-form-section">
+            <h3>Status and verification</h3>
+            <div class="row g-2">
+              <div class="col-md-3"><label class="form-label" for="schemeStatus">Scheme status</label><select class="form-select" id="schemeStatus">
+                <option value="active">Active</option><option value="closed">Closed</option><option value="announced">Announced</option>
+                <option value="replaced">Replaced</option><option value="suspended">Suspended</option><option value="discontinued">Discontinued</option>
+              </select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeVerification">Verification status</label><select class="form-select" id="schemeVerification">
+                <option value="verified">Verified</option><option value="partially_verified">Partially verified</option>
+                <option value="unverified">Unverified</option><option value="stale">Stale</option>
+              </select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeSourceType">Source type</label><select class="form-select" id="schemeSourceType">
+                <option value="official_portal">Official portal</option><option value="government_order">Government order</option>
+                <option value="pib">PIB</option><option value="state_portal">State portal</option><option value="department_portal">Department portal</option>
+              </select></div>
+              <div class="col-md-3"><label class="form-label" for="schemeLaunchedOn">Launched on</label><input type="date" class="form-control" id="schemeLaunchedOn"></div>
+              <div class="col-md-3"><label class="form-label" for="schemeNextReview">Next review date</label><input type="date" class="form-control" id="schemeNextReview"></div>
+              <div class="col-md-3 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="schemeFeatured"><label class="form-check-label" for="schemeFeatured">Featured</label></div></div>
+              <div class="col-md-3 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="schemeActive" checked><label class="form-check-label" for="schemeActive">Published</label></div></div>
+              <div class="col-md-3"><label class="form-label" for="schemeDataVersion">Data version</label><input class="form-control" id="schemeDataVersion" disabled></div>
+              <div class="col-12"><label class="form-label" for="schemeStatusNotes">Status note</label><textarea class="form-control" id="schemeStatusNotes" rows="2"></textarea></div>
+              <div class="col-12"><label class="form-label" for="schemeVerificationNotes">Verification note</label><textarea class="form-control" id="schemeVerificationNotes" rows="2"></textarea></div>
+              <div class="col-12"><label class="form-label" for="schemeChangeNote">Change note (recorded in the audit trail)</label><textarea class="form-control" id="schemeChangeNote" rows="2" placeholder="What changed and which official source confirmed it."></textarea></div>
+              <div class="col-12"><label class="form-label" for="schemeFaqs">FAQs (one per line: Question | Answer)</label><textarea class="form-control" id="schemeFaqs" rows="3" placeholder="Is this scheme open? | Check the official portal for the current status."></textarea></div>
+            </div>
+          </div>
+
+          <div class="admin-form-section" id="schemeDocumentsSection" hidden>
+            <h3>Verification documents</h3>
+            <p class="text-muted small mb-2">Upload the government order, notification or screenshot used to verify this record. Files are stored in the database, are visible only to administrators, and are capped at 4 MB.</p>
+            <div id="documentAlert" class="alert d-none" role="alert"></div>
+            <div class="row g-2 align-items-end">
+              <div class="col-md-8">
+                <label class="form-label" for="schemeDocumentFile">Add a document (PDF, PNG, JPEG or WebP)</label>
+                <input class="form-control" type="file" id="schemeDocumentFile" accept="application/pdf,image/png,image/jpeg,image/webp">
+              </div>
+              <div class="col-md-4">
+                <button class="btn btn-ss-outline w-100" type="button" id="schemeDocumentUpload"><i class="bi bi-upload me-1" aria-hidden="true"></i>Upload document</button>
+              </div>
+            </div>
+            <div id="schemeDocumentsList" class="mt-3"><p class="admin-empty">No documents uploaded.</p></div>
+          </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-primary" onclick="submitAddScheme()"><i class="bi bi-plus-circle"></i> Add Scheme</button>
+          <button type="button" class="btn btn-ss-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-ss-primary" id="schemeSaveBtn"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Save scheme</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade admin-modal" id="verifyModal" tabindex="-1" aria-labelledby="verifyModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <form id="verifyForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="verifyModalTitle">Record verification</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="verifyAlert" class="alert d-none" role="alert"></div>
+          <input type="hidden" id="verifySchemeId">
+          <p class="mb-3">Scheme: <strong id="verifySchemeName">—</strong></p>
+          <div class="row g-2">
+            <div class="col-md-6"><label class="form-label" for="verifySourceUrl">Source URL</label><input type="url" class="form-control" id="verifySourceUrl"></div>
+            <div class="col-md-3"><label class="form-label" for="verifyHttpStatus">HTTP status</label><input type="number" class="form-control" id="verifyHttpStatus" min="100" max="599"></div>
+            <div class="col-md-3"><label class="form-label" for="verifyNextReview">Next review date</label><input type="date" class="form-control" id="verifyNextReview"></div>
+            <div class="col-md-6"><label class="form-label" for="verifyResult">Source check result</label><select class="form-select" id="verifyResult">
+              <option value="unchanged">Unchanged</option><option value="changed">Changed</option>
+              <option value="unreachable">Unreachable</option><option value="manual">Manual review</option>
+            </select></div>
+            <div class="col-md-6"><label class="form-label" for="verifyStatus">Verification status</label><select class="form-select" id="verifyStatus">
+              <option value="verified">Verified</option><option value="partially_verified">Partially verified</option>
+              <option value="unverified">Unverified</option><option value="stale">Stale</option>
+            </select></div>
+            <div class="col-12"><label class="form-label" for="verifyNotes">Notes</label><textarea class="form-control" id="verifyNotes" rows="4" placeholder="What was checked, what changed, and what remains unverified."></textarea></div>
+          </div>
+          <div class="form-note mt-3">
+            <i class="bi bi-robot" aria-hidden="true"></i>
+            <span>The automated check fetches the source URL and records a content hash. A changed hash is queued for human review; it does not update public data automatically.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ss-outline" id="runSourceCheck"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Run automated source check</button>
+          <button type="button" class="btn btn-ss-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-ss-primary" id="verifySaveBtn"><i class="bi bi-patch-check me-1" aria-hidden="true"></i>Record verification</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade admin-modal" id="historyModal" tabindex="-1" aria-labelledby="historyModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="historyModalTitle">Change history</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="historyAlert" class="alert alert-danger d-none" role="alert"></div>
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <h3 class="h6">Audit trail</h3>
+            <div id="historyList"></div>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="h6">Verification checks</h3>
+            <div id="checksList"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="toast-container"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/main.js"></script>
-  <script>
-    // Set current date
-    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-IN', { 
-      year: 'numeric', month: 'long', day: 'numeric' 
-    });
-
-    function showDashboard() {
-      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
-      document.querySelector('.sidebar-nav a:first-child').classList.add('active');
-      loadAdminDashboard();
-    }
-
-    async function showSchemes() {
-      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      const container = document.getElementById('adminDashboard');
-      showLoading(container, 'Loading schemes...');
-
-      try {
-        const response = await fetch('/api/admin/schemes');
-        const data = await response.json();
-
-        if (data.success) {
-          container.innerHTML = `
-            <div class="card">
-              <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">All Schemes (${data.pagination.total})</h5>
-                <button class="btn btn-sm btn-primary" onclick="showAddSchemeModal()">
-                  <i class="bi bi-plus-circle"></i> Add Scheme
-                </button>
-              </div>
-              <div class="card-body p-0">
-                <div class="table-responsive">
-                  <table class="table table-hover">
-                    <thead>
-                      <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Scope</th>
-                        <th>Category</th>
-                        <th>Age</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${data.schemes.map(s => `
-                        <tr>
-                          <td>${s.id}</td>
-                          <td><strong>${s.name}</strong></td>
-                          <td><span class="badge ${s.scope === 'central' ? 'bg-danger' : 'bg-success'}">${s.scope}</span></td>
-                          <td>${s.category_name}</td>
-                          <td>${s.min_age}-${s.max_age}</td>
-                          <td><span class="badge ${s.is_active ? 'bg-success' : 'bg-secondary'}">${s.is_active ? 'Active' : 'Inactive'}</span></td>
-                          <td>
-                            <button class="btn btn-sm btn-outline-primary me-1" onclick="editScheme(${s.id})"><i class="bi bi-pencil"></i></button>
-                            <button class="btn btn-sm btn-outline-danger" onclick="deactivateScheme(${s.id})"><i class="bi bi-trash"></i></button>
-                          </td>
-                        </tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      } catch (error) {
-        container.innerHTML = '<div class="alert alert-danger">Failed to load schemes</div>';
-      }
-    }
-
-    async function showUsers() {
-      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      const container = document.getElementById('adminDashboard');
-      showLoading(container, 'Loading users...');
-
-      try {
-        const response = await fetch('/api/admin/users');
-        const data = await response.json();
-
-        if (data.success) {
-          container.innerHTML = `
-            <div class="card">
-              <div class="card-header"><h5 class="mb-0">Registered Users (${data.users.length})</h5></div>
-              <div class="card-body p-0">
-                <div class="table-responsive">
-                  <table class="table table-hover">
-                    <thead>
-                      <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Occupation</th><th>District</th><th>Joined</th></tr>
-                    </thead>
-                    <tbody>
-                      ${data.users.map(u => `
-                        <tr>
-                          <td>${u.id}</td>
-                          <td>${u.name}</td>
-                          <td>${u.email}</td>
-                          <td>${u.age || '-'}</td>
-                          <td>${u.occupation || '-'}</td>
-                          <td>${u.district || '-'}</td>
-                          <td>${new Date(u.created_at).toLocaleDateString()}</td>
-                        </tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      } catch (error) {
-        container.innerHTML = '<div class="alert alert-danger">Failed to load users</div>';
-      }
-    }
-
-    function showAddSchemeModal() {
-      new bootstrap.Modal(document.getElementById('addSchemeModal')).show();
-    }
-
-    async function submitAddScheme() {
-      const form = document.getElementById('addSchemeForm');
-      const formData = new FormData(form);
-      const data = Object.fromEntries(formData);
-      
-      // Convert numeric fields
-      data.min_age = parseInt(data.min_age) || 0;
-      data.max_age = parseInt(data.max_age) || 120;
-      data.max_income = data.max_income ? parseFloat(data.max_income) : null;
-
-      try {
-        const response = await fetch('/api/admin/schemes', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const result = await response.json();
-
-        if (result.success) {
-          showToast('Scheme added successfully!');
-          bootstrap.Modal.getInstance(document.getElementById('addSchemeModal')).hide();
-          form.reset();
-          showDashboard();
-        } else {
-          showToast(result.message, 'error');
-        }
-      } catch (error) {
-        showToast('Failed to add scheme', 'error');
-      }
-    }
-
-    async function deactivateScheme(id) {
-      if (!confirm('Are you sure you want to deactivate this scheme?')) return;
-
-      try {
-        const response = await fetch(`/api/admin/schemes/${id}`, { method: 'DELETE' });
-        const result = await response.json();
-
-        if (result.success) {
-          showToast('Scheme deactivated');
-          showSchemes();
-        } else {
-          showToast(result.message, 'error');
-        }
-      } catch (error) {
-        showToast('Failed to deactivate scheme', 'error');
-      }
-    }
-
-    function editScheme(id) {
-      showToast('Edit feature - implement as needed', 'warning');
-    }
-
-    async function adminLogout() {
-      try {
-        await fetch('/api/admin/logout', { method: 'POST' });
-        window.location.href = '/admin';
-      } catch (error) {
-        showToast('Logout failed', 'error');
-      }
-    }
-
-    // Initialize
-    document.addEventListener('DOMContentLoaded', () => {
-      checkSession();
-      showDashboard();
-    });
-  </script>
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="/js/common.js?v=20261202"></script>
+<script src="/js/admin.js?v=20261202"></script>
 </body>
 </html>

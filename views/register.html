@@ -3,120 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - SchemeSeeker</title>
-  <meta name="description" content="Create a SchemeSeeker account to save and track government schemes.">
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20260729">
+  <title>Create account — SchemeSeeker</title>
+  <meta name="description" content="Create a free SchemeSeeker account to save government schemes and return to your shortlist later. No Aadhaar or bank details required.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#0b6b5e">
+  <link rel="canonical" href="{{SITE_URL}}/register">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261202">
 </head>
 <body class="auth-page">
-  <div class="auth-card">
-    <div class="auth-header">
-      <i class="bi bi-person-plus" style="font-size: 3rem;"></i>
-      <h2 class="mt-3">Create Account</h2>
-      <p>Join SchemeSeeker to save schemes</p>
+<!-- @header -->
+
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <div class="row g-4 align-items-stretch justify-content-center">
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="auth-aside rounded-4 h-100">
+            <div>
+              <a class="footer-brand" href="/">
+                <span class="brand-mark" aria-hidden="true"><i class="bi bi-compass"></i></span>
+                <span><strong>SchemeSeeker</strong><br><small data-i18n="brandTagline">Government scheme finder</small></span>
+              </a>
+              <h1 data-i18n="authAsideTitle">Keep the schemes that matter to you</h1>
+              <p data-i18n="authAsideText">A free account lets you save schemes and revisit them later. Eligibility checks remain available without an account.</p>
+              <div class="aside-list">
+                <div><i class="bi bi-bookmark-check" aria-hidden="true"></i><span data-i18n="authAsideItem1">Save schemes to your shortlist</span></div>
+                <div><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span data-i18n="authAsideItem2">Return to official links later</span></div>
+                <div><i class="bi bi-shield-lock" aria-hidden="true"></i><span data-i18n="authAsideItem3">No Aadhaar or bank details required</span></div>
+              </div>
+            </div>
+            <p class="small mb-0" data-i18n="secureNote">Your password is hashed. We never store Aadhaar or bank details.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="auth-card card">
+            <div class="card-body">
+              <nav class="breadcrumb mb-3" aria-label="Breadcrumb">
+                <a href="/" data-i18n="home">Home</a><span class="separator">/</span><span class="current" data-i18n="register">Create account</span>
+              </nav>
+              <h2 data-i18n="registerTitle">Create your account</h2>
+              <p class="auth-sub" data-i18n="registerSubtitle">Save schemes and return to your shortlist later.</p>
+
+              <form id="registerForm" data-auth-form="register" novalidate>
+                <div id="authAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="registerName"><span data-i18n="name">Full name</span> <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="registerName" name="name" autocomplete="name" minlength="2" maxlength="100" required>
+                  </div>
+                  <div class="col-md-7">
+                    <label class="form-label" for="registerEmail"><span data-i18n="email">Email address</span> <span class="req">*</span></label>
+                    <input type="email" class="form-control" id="registerEmail" name="email" autocomplete="email" required>
+                  </div>
+                  <div class="col-md-5">
+                    <label class="form-label" for="registerAge" data-i18n="ageLabel">Age</label>
+                    <input type="number" class="form-control" id="registerAge" name="age" min="0" max="120" inputmode="numeric">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="registerPassword"><span data-i18n="password">Password</span> <span class="req">*</span></label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="registerPassword" name="password" autocomplete="new-password" minlength="8" required>
+                      <button class="btn btn-ss-outline" type="button" data-toggle-password="registerPassword" aria-label="Show password">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div class="form-text" data-i18n="passwordMin">Use at least 8 characters.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="registerConfirm"><span data-i18n="confirmPassword">Confirm password</span> <span class="req">*</span></label>
+                    <input type="password" class="form-control" id="registerConfirm" name="confirmPassword" autocomplete="new-password" minlength="8" required>
+                  </div>
+                </div>
+
+                <div class="form-check my-3">
+                  <input class="form-check-input" type="checkbox" id="showOptional" data-bs-toggle="collapse" data-bs-target="#optionalProfile" aria-expanded="false" aria-controls="optionalProfile">
+                  <label class="form-check-label" for="showOptional" data-i18n="optionalProfile">Optional profile details</label>
+                  <div class="form-text" data-i18n="optionalProfileHelp">These details are optional and help pre-fill future eligibility checks.</div>
+                </div>
+
+                <div class="collapse" id="optionalProfile">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerGender" data-i18n="genderLabel">Gender</label>
+                      <select class="form-select" id="registerGender" name="gender" data-gender-select></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerIncome" data-i18n="incomeLabel">Annual household income (₹)</label>
+                      <input type="number" class="form-control" id="registerIncome" name="annual_income" min="0" step="1" inputmode="numeric">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerOccupation" data-i18n="occupationLabel">Occupation</label>
+                      <select class="form-select" id="registerOccupation" name="occupation" data-occupation-select></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerEducation" data-i18n="educationLabel">Education level</label>
+                      <select class="form-select" id="registerEducation" name="education_level" data-education-select></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerCaste" data-i18n="casteLabel">Social category</label>
+                      <select class="form-select" id="registerCaste" name="caste_category" data-caste-select></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerArea" data-i18n="areaLabel">Residence</label>
+                      <select class="form-select" id="registerArea" name="area">
+                        <option value="" selected data-i18n="preferNotSay">Prefer not to say</option>
+                        <option value="rural" data-i18n="rural">Rural</option>
+                        <option value="urban" data-i18n="urban">Urban</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerDistrict" data-i18n="district">District</label>
+                      <input type="text" class="form-control" id="registerDistrict" name="district" maxlength="100" placeholder="e.g. Nadia">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerState" data-i18n="stateLabel">State</label>
+                      <select class="form-select" id="registerState" name="state" data-state-select></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerDisability" data-i18n="disabilityLabel">Disability status</label>
+                      <select class="form-select" id="registerDisability" name="disability">
+                        <option value="" selected data-i18n="preferNotSay">Prefer not to say</option>
+                        <option value="false" data-i18n="no">No</option>
+                        <option value="true" data-i18n="yes">Yes</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="registerBeneficiary" data-i18n="beneficiaryLabel">Beneficiary status</label>
+                      <select class="form-select" id="registerBeneficiary" name="beneficiary_status" data-beneficiary-select></select>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn btn-ss-primary w-100 btn-lg" type="submit" id="registerSubmit">
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i><span data-i18n="registerBtn">Create account</span>
+                </button>
+                <p class="form-text text-center mt-2 mb-0" data-i18n="secureNote">Your password is hashed. We never store Aadhaar or bank details.</p>
+              </form>
+
+              <div class="auth-footer">
+                <span data-i18n="haveAccount">Already have an account?</span>
+                <a href="/login" data-i18n="signIn">Sign in</a>
+              </div>
+              <p class="text-center small text-muted mt-3 mb-0"><a href="/" data-i18n="backHome">Back to home</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="auth-body">
-      <form id="registerForm">
-        <div class="mb-3">
-          <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
-          <input type="text" class="form-control" id="name" name="name" required placeholder="Enter your full name">
-        </div>
-        <div class="mb-3">
-          <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-          <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
-        </div>
-        <div class="mb-3">
-          <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
-          <input type="password" class="form-control" id="password" name="password" required minlength="6" placeholder="Create a password (min 6 characters)">
-        </div>
-        <div class="mb-3">
-          <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
-          <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
-        </div>
+  </section>
+</main>
 
-        <hr class="my-4">
-        <p class="text-secondary small mb-3"><i class="bi bi-info-circle"></i> Optional: Fill these for faster eligibility checks</p>
+<!-- @footer -->
 
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label for="age" class="form-label">Age</label>
-            <input type="number" class="form-control" id="age" name="age" min="0" max="120" placeholder="Your age">
-          </div>
-          <div class="col-md-6">
-            <label for="gender" class="form-label">Gender</label>
-            <select class="form-select" id="gender" name="gender">
-              <option value="" selected>Select</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label for="income" class="form-label">Annual Income (Rs.)</label>
-            <input type="number" class="form-control" id="income" name="income" placeholder="Annual family income">
-          </div>
-          <div class="col-md-6">
-            <label for="occupation" class="form-label">Occupation</label>
-            <select class="form-select" id="occupation" name="occupation">
-              <option value="" selected>Select</option>
-              <option value="farmer">Farmer</option>
-              <option value="student">Student</option>
-              <option value="unemployed">Unemployed</option>
-              <option value="self_employed">Self Employed</option>
-              <option value="private_sector">Private Sector</option>
-              <option value="government">Government Employee</option>
-              <option value="homemaker">Homemaker</option>
-              <option value="retired">Retired</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label for="education" class="form-label">Education</label>
-            <select class="form-select" id="education" name="education">
-              <option value="" selected>Select</option>
-              <option value="none">No Formal</option>
-              <option value="primary">Primary</option>
-              <option value="8th">Class 8</option>
-              <option value="10th">Class 10</option>
-              <option value="12th">Class 12</option>
-              <option value="graduate">Graduate</option>
-              <option value="postgraduate">Postgraduate</option>
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label for="caste" class="form-label">Caste Category</label>
-            <select class="form-select" id="caste" name="caste">
-              <option value="" selected>Select</option>
-              <option value="general">General</option>
-              <option value="sc">SC</option>
-              <option value="st">ST</option>
-              <option value="obc">OBC</option>
-              <option value="minority">Minority</option>
-            </select>
-          </div>
-          <div class="col-12">
-            <label for="district" class="form-label">District</label>
-            <input type="text" class="form-control" id="district" name="district" placeholder="Your district in West Bengal">
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100 mt-4">
-          <i class="bi bi-person-plus"></i> Create Account
-        </button>
-      </form>
-    </div>
-    <div class="auth-footer">
-      <p class="mb-0">Already have an account? <a href="/login" class="fw-semibold">Login here</a></p>
-      <a href="/" class="text-secondary small d-block mt-2"><i class="bi bi-arrow-left"></i> Back to Home</a>
-    </div>
-  </div>
-
-  <div class="toast-container"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/main.js"></script>
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="/js/common.js?v=20261202"></script>
+<script src="/js/auth.js?v=20261202"></script>
 </body>
 </html>

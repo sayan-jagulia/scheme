@@ -3,299 +3,312 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SchemeSeeker - Find Government Schemes You Are Eligible For</title>
-  <meta name="description" content="Discover Central and West Bengal government welfare schemes. Check your eligibility for PM-KISAN, Lakshmir Bhandar, Kanyashree, and 45+ schemes instantly.">
-  
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="/css/style.css?v=20260729">
+  <title>SchemeSeeker — Find Government Schemes You Are Eligible For</title>
+  <meta name="description" content="Find Central and West Bengal government schemes you may be eligible for. Check eligibility, review benefits and documents, and reach the official application portal.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b6b5e">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SchemeSeeker">
+  <meta property="og:title" content="SchemeSeeker — Find Government Schemes You Are Eligible For">
+  <meta property="og:description" content="Check eligibility for Central and West Bengal government schemes, understand the benefits, and go to the official application portal.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SchemeSeeker — Find Government Schemes You Are Eligible For">
+  <meta name="twitter:description" content="Check eligibility for Central and West Bengal government schemes and reach the official application portal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261202">
+  <script type="application/ld+json" nonce="{{NONCE}}">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SchemeSeeker",
+      "url": "{{SITE_URL}}/",
+      "description": "Independent guide to Central and West Bengal government schemes.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{SITE_URL}}/results?browse=all&search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg">
-    <div class="container">
-      <a class="navbar-brand" href="/">
-        <i class="bi bi-search-heart"></i>
-        <span data-i18n="appName">SchemeSeeker</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <i class="bi bi-list" style="font-size: 1.5rem;"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-center">
-          <li class="nav-item">
-            <a class="nav-link active" href="/" data-i18n="home"><i class="bi bi-house-door"></i> Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/form" data-i18n="findSchemes"><i class="bi bi-search"></i> Find Schemes</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/results?browse=all"><i class="bi bi-grid"></i> All Schemes</a>
-          </li>
-          <li class="nav-item ms-lg-2">
-            <div class="lang-switcher">
-              <button class="lang-btn active" data-lang="en">EN</button>
-              <button class="lang-btn" data-lang="bn">BN</button>
-            </div>
-          </li>
-        </ul>
-        <ul class="navbar-nav ms-lg-3" id="authNav">
-          <!-- Auth links injected by JS -->
-        </ul>
-      </div>
-    </div>
-  </nav>
+<!-- @header -->
 
-  <!-- Hero Section -->
-  <section class="hero-section">
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7 hero-content">
-          <h1 class="hero-title" data-i18n="heroTitle">Discover Government Welfare Schemes For You</h1>
-          <p class="hero-subtitle" data-i18n="heroSubtitle">Enter your details and instantly find Central and West Bengal government schemes that match your eligibility.</p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="/form" class="btn btn-success btn-lg">
-              <i class="bi bi-search"></i> <span data-i18n="getStarted">Get Started</span>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">Central &amp; West Bengal schemes · Updated November 2026</span></span>
+          <h1 id="heroTitle" data-i18n="heroTitle">Find Government Schemes You Are Eligible For</h1>
+          <p class="hero-lead" data-i18n="heroSubtitle">Check your eligibility in minutes, understand the benefits, and go straight to the official application portal. No Aadhaar, bank details or passwords required.</p>
+
+          <form class="hero-search autocomplete" data-search-form role="search" aria-label="Search government schemes">
+            <i class="bi bi-search search-icon" aria-hidden="true"></i>
+            <label class="visually-hidden" for="heroSearch" data-i18n="searchPlaceholder">Search schemes, departments or keywords</label>
+            <input id="heroSearch" type="search" name="search" data-search-input
+              placeholder="Search by scheme name, department or keyword"
+              data-i18n-placeholder="heroSearchPlaceholder" autocomplete="off">
+            <button class="btn btn-ss-accent" type="submit">
+              <i class="bi bi-search me-1" aria-hidden="true"></i><span data-i18n="heroSearchBtn">Search schemes</span>
+            </button>
+          </form>
+
+          <div class="hero-quick" aria-label="Popular searches">
+            <span data-i18n="heroQuickLabel">Popular:</span>
+            <a href="/scheme/pm-kisan">PM-KISAN</a>
+            <a href="/scheme/lakshmir-bhandar">Lakshmir Bhandar</a>
+            <a href="/scheme/student-credit-card-wb">Student Credit Card</a>
+            <a href="/scheme/ayushman-bharat-pm-jay">Ayushman Bharat</a>
+          </div>
+
+          <div class="hero-actions">
+            <a href="/form" class="btn btn-ss-primary btn-lg">
+              <i class="bi bi-clipboard2-check me-1" aria-hidden="true"></i><span data-i18n="navCheck">Check eligibility</span>
             </a>
-            <a href="/results?browse=all" class="btn btn-outline-light btn-lg">
-              <i class="bi bi-grid"></i> <span data-i18n="browseSchemes">Browse All Schemes</span>
+            <a href="/results?browse=all" class="btn btn-ss-light btn-lg">
+              <i class="bi bi-grid me-1" aria-hidden="true"></i><span data-i18n="browseAll">Browse all schemes</span>
             </a>
           </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <div class="hero-stat-number">45+</div>
-              <div class="hero-stat-label">Government Schemes</div>
+
+          <div class="hero-trust">
+            <div class="hero-trust-item">
+              <i class="bi bi-patch-check" aria-hidden="true"></i>
+              <span><strong id="heroStatTotal">—</strong><span data-i18n="heroTrustVerified">Official-source records</span></span>
             </div>
-            <div class="hero-stat">
-              <div class="hero-stat-number">10</div>
-              <div class="hero-stat-label">Central Schemes</div>
+            <div class="hero-trust-item">
+              <i class="bi bi-building" aria-hidden="true"></i>
+              <span><strong id="heroStatCentral">—</strong><span data-i18n="heroTrustCentral">Central schemes</span></span>
             </div>
-            <div class="hero-stat">
-              <div class="hero-stat-number">35+</div>
-              <div class="hero-stat-label">State Schemes</div>
+            <div class="hero-trust-item">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span><strong id="heroStatState">—</strong><span data-i18n="heroTrustState">West Bengal schemes</span></span>
             </div>
           </div>
         </div>
-        <div class="col-lg-5 hero-image d-none d-lg-block">
-          <div class="hero-illustration">
-            <svg viewBox="0 0 480 380" xmlns="http://www.w3.org/2000/svg" class="img-fluid">
-              <!-- Background card -->
-              <rect x="30" y="40" width="420" height="300" rx="20" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-              
-              <!-- Header bar -->
-              <rect x="30" y="40" width="420" height="56" rx="20" fill="rgba(255,255,255,0.18)"/>
-              <rect x="30" y="76" width="420" height="20" fill="rgba(255,255,255,0.18)"/>
-              <circle cx="68" cy="68" r="14" fill="#fbbf24"/>
-              <text x="68" y="73" text-anchor="middle" font-size="14" fill="#111">✦</text>
-              <rect x="92" y="60" width="140" height="10" rx="5" fill="rgba(255,255,255,0.7)"/>
-              <rect x="92" y="76" width="90" height="8" rx="4" fill="rgba(255,255,255,0.4)"/>
 
-              <!-- Stat boxes row -->
-              <rect x="50" y="118" width="110" height="70" rx="12" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-              <text x="105" y="148" text-anchor="middle" font-size="22" font-weight="800" fill="#fbbf24">45+</text>
-              <text x="105" y="165" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.75)">Schemes</text>
-
-              <rect x="175" y="118" width="110" height="70" rx="12" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-              <text x="230" y="148" text-anchor="middle" font-size="22" font-weight="800" fill="#fbbf24">10</text>
-              <text x="230" y="165" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.75)">Central</text>
-
-              <rect x="300" y="118" width="110" height="70" rx="12" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-              <text x="355" y="148" text-anchor="middle" font-size="22" font-weight="800" fill="#fbbf24">35+</text>
-              <text x="355" y="165" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.75)">State</text>
-
-              <!-- Scheme list items -->
-              <rect x="50" y="208" width="380" height="36" rx="8" fill="rgba(255,255,255,0.12)"/>
-              <circle cx="72" cy="226" r="10" fill="#fbbf24" opacity="0.9"/>
-              <text x="72" y="230" text-anchor="middle" font-size="10" fill="#111">✓</text>
-              <rect x="92" y="220" width="180" height="8" rx="4" fill="rgba(255,255,255,0.7)"/>
-              <rect x="380" y="220" width="36" height="12" rx="6" fill="#fbbf24" opacity="0.85"/>
-              <text x="398" y="230" text-anchor="middle" font-size="8" font-weight="700" fill="#111">Apply</text>
-
-              <rect x="50" y="254" width="380" height="36" rx="8" fill="rgba(255,255,255,0.08)"/>
-              <circle cx="72" cy="272" r="10" fill="rgba(255,255,255,0.3)"/>
-              <text x="72" y="276" text-anchor="middle" font-size="10" fill="white">✓</text>
-              <rect x="92" y="266" width="220" height="8" rx="4" fill="rgba(255,255,255,0.5)"/>
-              <rect x="380" y="266" width="36" height="12" rx="6" fill="rgba(255,255,255,0.25)"/>
-
-              <rect x="50" y="300" width="380" height="28" rx="8" fill="rgba(255,255,255,0.06)"/>
-              <rect x="92" y="310" width="160" height="8" rx="4" fill="rgba(255,255,255,0.35)"/>
-
-              <!-- Floating badge -->
-              <rect x="300" y="24" width="140" height="32" rx="16" fill="#fbbf24"/>
-              <text x="370" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#111">🏛 Government Schemes</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section class="how-it-works">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="howItWorks">How It Works</h2>
-        <p>Three simple steps to discover schemes you are eligible for</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card step-card">
-            <div class="step-number">1</div>
-            <h4 class="step-title" data-i18n="step1Title">Enter Your Details</h4>
-            <p class="step-description" data-i18n="step1Desc">Fill in your age, gender, income, occupation, and other basic information.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card step-card">
-            <div class="step-number">2</div>
-            <h4 class="step-title" data-i18n="step2Title">Get Matched</h4>
-            <p class="step-description" data-i18n="step2Desc">Our system instantly checks eligibility across 45+ government schemes.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card step-card">
-            <div class="step-number">3</div>
-            <h4 class="step-title" data-i18n="step3Title">Apply Easily</h4>
-            <p class="step-description" data-i18n="step3Desc">View scheme details, required documents, and apply directly through official portals.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Categories Section -->
-  <section class="py-5 bg-white">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="categories">Scheme Categories</h2>
-        <p>Browse schemes by category</p>
-      </div>
-      <div class="row g-4" id="categoriesContainer">
-        <!-- Categories loaded by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Schemes -->
-  <section class="py-5" style="background: var(--body-bg);">
-    <div class="container">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <h2 class="mb-1">Featured Schemes</h2>
-          <p class="text-secondary mb-0">Popular government welfare programs</p>
-        </div>
-        <a href="/results?browse=all" class="btn btn-outline-primary">
-          View All <i class="bi bi-arrow-right"></i>
-        </a>
-      </div>
-      <div class="row g-4" id="featuredSchemes">
-        <!-- Featured schemes loaded by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Central vs State -->
-  <section class="py-5 bg-white">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-6">
-          <div class="card h-100 border-primary border-2">
-            <div class="card-body p-4">
-              <div class="d-flex align-items-center mb-3">
-                <div class="stat-icon blue me-3"><i class="bi bi-building"></i></div>
-                <div>
-                  <h4 class="mb-0" data-i18n="centralSchemes">Central Schemes</h4>
-                  <p class="text-secondary mb-0">Government of India</p>
-                </div>
+        <div class="col-lg-5">
+          <aside class="hero-panel" aria-labelledby="heroPanelTitle">
+            <div class="hero-panel-head">
+              <h2 id="heroPanelTitle" data-i18n="heroPanelTitle">What you get</h2>
+              <span data-i18n="heroPanelSubtitle">A clear, source-linked result</span>
+            </div>
+            <div class="match-preview">
+              <div class="match-row">
+                <span class="match-icon"><i class="bi bi-list-check" aria-hidden="true"></i></span>
+                <span class="match-copy">
+                  <strong data-i18n="heroPanelItem1">Eligibility reasons, not just a match</strong>
+                  <span data-i18n="heroPanelSubtitle">A clear, source-linked result</span>
+                </span>
+                <i class="bi bi-check2-circle match-check" aria-hidden="true"></i>
               </div>
-              <p class="text-secondary">Schemes launched by the Central Government that are available across all states including West Bengal. Covers PM-KISAN, Ayushman Bharat, NSP Scholarship, and more.</p>
-              <a href="/results?scope=central" class="btn btn-outline-primary">View Central Schemes</a>
+              <div class="match-row">
+                <span class="match-icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="match-copy">
+                  <strong data-i18n="heroPanelItem2">Documents and application steps</strong>
+                  <span data-i18n="detailApply">How to apply</span>
+                </span>
+                <i class="bi bi-check2-circle match-check" aria-hidden="true"></i>
+              </div>
+              <div class="match-row">
+                <span class="match-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                <span class="match-copy">
+                  <strong data-i18n="heroPanelItem3">Official government links only</strong>
+                  <span data-i18n="verifiedSource">Official source</span>
+                </span>
+                <i class="bi bi-check2-circle match-check" aria-hidden="true"></i>
+              </div>
             </div>
+            <div class="hero-panel-foot">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              <span data-i18n="heroPanelFoot">Informational check. The department makes the final decision.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip" aria-label="Scheme catalogue statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon"><i class="bi bi-collection" aria-hidden="true"></i></span>
+          <div><div class="stat-value" id="statTotal">—</div><div class="stat-label" data-i18n="statTotal">Scheme records</div></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon blue"><i class="bi bi-building" aria-hidden="true"></i></span>
+          <div><div class="stat-value" id="statCentral">—</div><div class="stat-label" data-i18n="statCentral">Central schemes</div></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon green"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+          <div><div class="stat-value" id="statState">—</div><div class="stat-label" data-i18n="statState">West Bengal schemes</div></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon amber"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></span>
+          <div><div class="stat-value" id="statCategories">—</div><div class="stat-label" data-i18n="statCategories">Categories</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="howTitle">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-kicker" data-i18n="howKicker">How it works</div>
+        <h2 id="howTitle" data-i18n="howTitle">Three steps to a clearer answer</h2>
+        <p data-i18n="howSubtitle">Tell us only what is needed for eligibility. We explain every result and link you to the official source.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num" aria-hidden="true">1</div>
+          <h3 data-i18n="step1Title">Enter your details</h3>
+          <p data-i18n="step1Desc">State, age, gender, income, occupation, education, social category, area, disability and beneficiary status.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num" aria-hidden="true">2</div>
+          <h3 data-i18n="step2Title">See your matches</h3>
+          <p data-i18n="step2Desc">Get eligible, potentially eligible and not eligible schemes, with the reasons and any missing information.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num" aria-hidden="true">3</div>
+          <h3 data-i18n="step3Title">Apply with confidence</h3>
+          <p data-i18n="step3Desc">Review benefits, documents and the official application process before you apply on the government portal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="categoriesTitle">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="categoriesKicker">Explore</div>
+          <h2 id="categoriesTitle" data-i18n="categoriesTitle">Browse schemes by category</h2>
+          <p data-i18n="categoriesSubtitle">Find support for farming, education, health, housing, business, women and more.</p>
+        </div>
+        <a href="/results?browse=all" class="btn btn-ss-outline" data-i18n="viewAll">View all</a>
+      </div>
+      <div class="category-grid" id="categoriesGrid" aria-live="polite">
+        <div class="skeleton-card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-90"></div><div class="skeleton skeleton-line w-70"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-90"></div><div class="skeleton skeleton-line w-70"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-90"></div><div class="skeleton skeleton-line w-70"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-90"></div><div class="skeleton skeleton-line w-70"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-mist" aria-labelledby="popularTitle">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="popularKicker">Popular</div>
+          <h2 id="popularTitle" data-i18n="popularTitle">Schemes people look for</h2>
+          <p data-i18n="popularSubtitle">Frequently viewed Central and West Bengal schemes, with verified official links.</p>
+        </div>
+        <a href="/results?browse=all&amp;sort=updated" class="btn btn-ss-outline" data-i18n="viewAll">View all</a>
+      </div>
+      <div class="scheme-grid" id="popularGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="recentTitle">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="section-head">
+            <div class="section-kicker" data-i18n="recentlyKicker">Recently updated</div>
+            <h2 id="recentTitle" data-i18n="recentlyTitle">Latest verified updates</h2>
+            <p data-i18n="recentlySubtitle">Records reviewed against official sources. Always confirm the current rules on the linked portal.</p>
+          </div>
+          <div class="disclaimer-box">
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+            <span data-i18n="detailDisclaimer">SchemeSeeker is an independent information tool, not a government website. Verify every detail on the official portal before applying.</span>
           </div>
         </div>
-        <div class="col-md-6">
-          <div class="card h-100 border-success border-2">
-            <div class="card-body p-4">
-              <div class="d-flex align-items-center mb-3">
-                <div class="stat-icon green me-3"><i class="bi bi-geo-alt"></i></div>
-                <div>
-                  <h4 class="mb-0" data-i18n="stateSchemes">State Schemes</h4>
-                  <p class="text-secondary mb-0">Government of West Bengal</p>
-                </div>
-              </div>
-              <p class="text-secondary">Exclusive schemes by the West Bengal State Government for its residents. Includes Krishak Bandhu, Lakshmir Bhandar, Kanyashree, Swasthya Sathi, and more.</p>
-              <a href="/results?scope=state" class="btn btn-outline-success">View State Schemes</a>
-            </div>
+        <div class="col-lg-7">
+          <div class="recent-list" id="recentList" aria-live="polite"></div>
+          <div class="mt-3 text-end">
+            <a href="/results?browse=all&amp;sort=updated" class="btn-link-ss" data-i18n="viewAll">View all</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-5" style="background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);">
-    <div class="container text-center">
-      <h2 class="text-white mb-3">Ready to Find Your Schemes?</h2>
-      <p class="text-white-50 mb-4" style="max-width: 600px; margin: 0 auto;">It takes less than 2 minutes to check your eligibility for 45+ government welfare schemes.</p>
-      <a href="/form" class="btn btn-success btn-lg">
-        <i class="bi bi-search"></i> Check Eligibility Now
-      </a>
+  <section class="section" aria-labelledby="scopeTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="scopeKicker">Coverage</div>
+        <h2 id="scopeTitle" data-i18n="scopeTitle">Central and West Bengal schemes</h2>
+        <p data-i18n="scopeSubtitle">Central schemes apply across India. West Bengal schemes are for residents of the state.</p>
+      </div>
+      <div class="split-panel">
+        <article class="scope-panel">
+          <span class="scope-icon"><i class="bi bi-building" aria-hidden="true"></i></span>
+          <h3 data-i18n="centralTitle">Central Government</h3>
+          <p data-i18n="centralDesc">Schemes run by Government of India ministries, available across states including West Bengal.</p>
+          <div class="scope-count"><span id="centralCount">—</span> <span data-i18n="statCentral">Central schemes</span></div>
+          <a href="/results?scope=central" class="btn btn-ss-primary align-self-start" data-i18n="viewCentral">View Central schemes</a>
+        </article>
+        <article class="scope-panel state">
+          <span class="scope-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+          <h3 data-i18n="stateTitle">West Bengal Government</h3>
+          <p data-i18n="stateDesc">Schemes run by Government of West Bengal departments for residents of the state.</p>
+          <div class="scope-count"><span id="stateCount">—</span> <span data-i18n="statState">West Bengal schemes</span></div>
+          <a href="/results?scope=state" class="btn btn-ss-accent align-self-start" data-i18n="viewState">View West Bengal schemes</a>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <section class="section section-mist" aria-labelledby="applyTitle">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4">
-          <h5><i class="bi bi-search-heart"></i> SchemeSeeker</h5>
-          <p class="small" data-i18n="footerAbout">SchemeSeeker helps citizens of West Bengal discover and apply for government welfare schemes they are eligible for.</p>
+        <div class="col-lg-5">
+          <div class="section-head">
+            <div class="section-kicker" data-i18n="applyKicker">Before you apply</div>
+            <h2 id="applyTitle" data-i18n="applyTitle">A short checklist for a smooth application</h2>
+            <p data-i18n="applySubtitle">Government offices and banks verify documents. Keep originals ready and use only official portals.</p>
+          </div>
         </div>
-        <div class="col-lg-2 col-md-4">
-          <h5 data-i18n="quickLinks">Quick Links</h5>
-          <ul class="footer-links">
-            <li><a href="/" data-i18n="home">Home</a></li>
-            <li><a href="/form" data-i18n="findSchemes">Find Schemes</a></li>
-            <li><a href="/login" data-i18n="login">Login</a></li>
-            <li><a href="/register" data-i18n="register">Register</a></li>
-          </ul>
+        <div class="col-lg-7">
+          <div class="checklist">
+            <div class="check-item"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span data-i18n="applyCheck1">Use the official portal linked on each scheme page. Never pay an agent for a free application.</span></div>
+            <div class="check-item"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span data-i18n="applyCheck2">Keep identity, address, income, caste or disability certificates ready where applicable.</span></div>
+            <div class="check-item"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span data-i18n="applyCheck3">Check the current benefit amount, deadline and status on the official source before applying.</span></div>
+            <div class="check-item warn"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i><span data-i18n="applyCheck4">Aadhaar and bank details are entered only on the government portal, never on this website.</span></div>
+            <div class="check-item"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><span data-i18n="applyCheck5">Eligibility on this site is informational. The implementing department makes the final decision.</span></div>
+            <div class="check-item"><i class="bi bi-clock-history" aria-hidden="true"></i><span data-i18n="applyCheck6">If a scheme is closed or replaced, read the status note and the successor scheme details.</span></div>
+          </div>
         </div>
-        <div class="col-lg-2 col-md-4">
-          <h5 data-i18n="schemes">Schemes</h5>
-          <ul class="footer-links">
-            <li><a href="/results?scope=central">Central Schemes</a></li>
-            <li><a href="/results?scope=state">State Schemes</a></li>
-            <li><a href="/results?category=1">Farmers</a></li>
-            <li><a href="/results?category=2">Women</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-2 col-md-4">
-          <h5 data-i18n="support">Support</h5>
-          <ul class="footer-links">
-            <li><a href="#" data-i18n="contactUs">Contact Us</a></li>
-            <li><a href="#" data-i18n="faq">FAQ</a></li>
-            <li><a href="#" data-i18n="privacy">Privacy Policy</a></li>
-            <li><a href="#" data-i18n="terms">Terms of Service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="mb-0">&copy; 2026 <span data-i18n="appName">SchemeSeeker</span>. <span data-i18n="allRightsReserved">All rights reserved.</span></p>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Toast Container -->
-  <div class="toast-container"></div>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-band">
+        <h2 data-i18n="ctaTitle">Ready to check what fits you?</h2>
+        <p data-i18n="ctaText">It takes about two minutes. You can change your answers and run the check again at any time.</p>
+        <div class="cta-actions">
+          <a href="/form" class="btn btn-ss-accent btn-lg"><i class="bi bi-clipboard2-check me-1" aria-hidden="true"></i><span data-i18n="ctaBtn">Check my eligibility</span></a>
+          <a href="/results?browse=all" class="btn btn-ss-light btn-lg" data-i18n="ctaBrowse">Browse all schemes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Main JS -->
-  <script src="/js/main.js"></script>
+<!-- @footer -->
+
+<script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="/js/common.js?v=20261202"></script>
+<script src="/js/home.js?v=20261202"></script>
 </body>
 </html>
