@@ -1,13 +1,7 @@
 {
-  "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": [
-        "views/**",
-        "public/**",
-        "db/**"
-      ],
-      "maxDuration": 30
+      "includeFiles": "{views,public,db}/**"
     }
   },
   "rewrites": [

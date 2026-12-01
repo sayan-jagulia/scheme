@@ -1,0 +1,9 @@
+# Never upload local secrets or development-only files to a deployment.
+.env
+.env.*
+!.env.example
+.git
+node_modules
+coverage
+*.log
+docs
