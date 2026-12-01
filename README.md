@@ -255,8 +255,11 @@ public issue, chat or commit.
 - The Bharosa successor scheme is not published as a separate verified record
   until an official notification is available; its status is noted on the
   Banglar Yuva Sathi record.
-- `npm audit` reports transitive advisories in the session-store/mysql2 and
-  nodemon dependency trees. Review before upgrading major versions.
+- `npm audit --omit=dev` reports **0 production vulnerabilities**. The full
+  audit reports 2 moderate advisories in the development-only
+  `nodemon`/`minimatch` tree. `express` is on 4.22.3, `qs` on 6.16.2 and
+  `mysql2` on 3.26.0 (enforced for `express-mysql-session` with an npm
+  override). Do not run `npm audit fix --force` without testing.
 - Strict TiDB TLS certificate verification requires `DB_CA_PATH`; until the CA
   file is supplied, `DB_SSL_REJECT_UNAUTHORIZED=false` is used because the
   connection is still encrypted but the chain is not pinned.

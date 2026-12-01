@@ -84,6 +84,9 @@ against production.
   form, results and detail pages.
 - Secrets remain in `.env` locally and are not committed. `.vercelignore`
   prevents `.env` from being uploaded by the CLI.
+- Updated `express` to 4.22.3, `qs` to 6.16.2 and `mysql2` to 3.26.0; an npm
+  override keeps `express-mysql-session` on the patched mysql2. Production
+  dependency audit is clean (`npm audit --omit=dev`: 0 vulnerabilities).
 
 ### 2.4 Administration and verification
 
@@ -482,9 +485,12 @@ The historical `docs/PROJECT_DOCUMENTATION.md` is retained for reference.
 4. **TiDB TLS is encrypted but not certificate-pinned.** `DB_CA_PATH` is still a
    placeholder; set it and `DB_SSL_REJECT_UNAUTHORIZED=true` when the CA file is
    available.
-5. **`npm audit` reports 8 vulnerabilities** in transitive dependencies,
-   including the session-store/mysql2 tree and nodemon/minimatch. Review before
-   major upgrades; do not run `npm audit fix --force` without testing.
+5. **`npm audit --omit=dev` reports 0 production vulnerabilities.** The full
+   audit reports 2 moderate advisories in the development-only
+   `nodemon`/`minimatch` tree. `express` is on 4.22.3, `qs` on 6.16.2 and
+   `mysql2` on 3.26.0 (enforced for `express-mysql-session` with an npm
+   override). Do not run `npm audit fix --force` without testing; it proposes a
+   breaking session-store downgrade.
 6. **TiDB serverless can return transient `ETIMEDOUT`/`ECONNRESET`.** The app
    logs and retries some session operations, but occasional 503s are still
    possible during database cold starts.
