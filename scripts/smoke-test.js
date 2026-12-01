@@ -173,6 +173,20 @@ function assert(condition, message) {
     return firstScheme.slug;
   });
 
+  await check('every published scheme detail API returns an official HTTPS source', async () => {
+    const list = await request('/api/schemes?limit=50');
+    assert(list.status === 200, `list ${list.status}`);
+    const schemes = list.body.schemes || [];
+    assert(schemes.length > 0, 'no schemes in the catalogue');
+    for (const scheme of schemes) {
+      const detail = await request(`/api/schemes/${encodeURIComponent(scheme.slug)}`);
+      assert(detail.status === 200, `${scheme.slug} returned ${detail.status}`);
+      assert(detail.body && detail.body.scheme, `${scheme.slug} returned no scheme`);
+      assert(/^https:\/\//i.test(detail.body.scheme.source_url || ''), `${scheme.slug} source_url is not https`);
+    }
+    return `${schemes.length} detail APIs`;
+  });
+
   await check('eligibility checker returns a complete, reasoned result set', async () => {
     const profile = {
       state: 'west bengal', age: 35, gender: 'female', income: 120000,

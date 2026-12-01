@@ -10,7 +10,8 @@ const {
   getPopular,
   getRecent,
   suggest,
-  getFilterOptions
+  getFilterOptions,
+  parseJson
 } = require('../services/schemes');
 const { findEligibleSchemes, validateEligibilityInput } = require('../services/eligibility');
 
@@ -148,7 +149,7 @@ router.get('/:idOrSlug', async (req, res) => {
       related,
       history: history.map((row) => ({
         action: row.action,
-        changed_fields: row.changed_fields ? JSON.parse(row.changed_fields) : [],
+        changed_fields: parseJson(row.changed_fields, []),
         note: row.note,
         created_at: row.created_at
       }))

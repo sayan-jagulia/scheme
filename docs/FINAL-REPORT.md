@@ -215,7 +215,9 @@ shown as “Information not verified”.
 - **Lakshmir Bhandar** is marked **replaced** by Annapurna Yojana.
 - **Sukanya Samriddhi Yojana** originally linked to a 404 India.gov.in spotlight
   page. It now links to the official National Savings Institute page and the
-  India Post portal; both returned HTTP 200 during verification.
+  India Post portal. India Post returned HTTP 200; the NSI page requires manual
+  browser confirmation because the automated checker rejects its certificate
+  chain from this network.
 
 ---
 
@@ -388,11 +390,13 @@ catalogue data into the serverless function.
 `npm test` (read-only) covers public pages, health, statistics, categories,
 search/filters, popular/recent feeds, detail pages, eligibility results,
 validation, security headers, unauthenticated admin API and authenticated
-read-only admin APIs.
+read-only admin APIs. It also fetches **all 44 published detail APIs** and
+checks each one for an official HTTPS source URL.
 
-- Local run: **19/19 checks passed**.
-- Production run: **19/19 checks passed** against
-  `https://govscheme-finder.vercel.app` after the final deployment.
+- Local run after the final fixes: **20/20 checks passed**.
+- Production deployment `d938ae2`: **19/19 checks passed**. The 20th check and
+  the `jai-bangla-widow-pension` detail API fix are in the final local commit;
+  re-run the production test after that commit is deployed.
 - Eligibility standard profile (West Bengal, 35, female, ₹1.2 lakh,
   homemaker, class 10, general, rural, no disability, woman):
   **10 eligible / 4 potentially eligible / 30 not eligible (44 total)**.
@@ -401,7 +405,8 @@ read-only admin APIs.
 
 Tested in headless Microsoft Edge at 390 × 844 and desktop widths:
 
-- Homepage hero heading matches exactly; no horizontal overflow at 390 px.
+- Homepage hero heading matches exactly; no horizontal overflow at 320, 390,
+  768 or 1440 px.
 - Bengali switch renders the Bengali heading with Noto Sans Bengali and no
   overflow.
 - Header search overlay returns autocomplete suggestions for “kanya”.
@@ -409,6 +414,8 @@ Tested in headless Microsoft Edge at 390 × 844 and desktop widths:
   government-approval disclaimer render.
 - Scheme detail page renders eligibility, benefits, documents, application,
   status/verification, FAQs, related schemes and official links.
+- All 11 partially verified detail pages display “Information not verified”,
+  render without errors and have no horizontal overflow at 390 px.
 - Admin login page renders and the admin login API works.
 - `/form`, `/results`, `/login`, `/register`, `/about`, `/privacy`,
   `/disclaimer`, `/admin` and scheme detail pages return 200 without overflow
@@ -427,23 +434,30 @@ Tested in headless Microsoft Edge at 390 × 844 and desktop widths:
 - `limit=999` is clamped to 50; negative page numbers are clamped to 1.
 - CSP, HSTS, `X-Content-Type-Options: nosniff`, frame protection and referrer
   policy are present; `x-powered-by` is absent.
-- 44 detail APIs/pages were previously exercised locally with 200 responses and
-  HTTPS official source URLs; production samples were rechecked.
+- All 44 detail APIs and pages were exercised locally with 200 responses and
+  HTTPS official source URLs. The automated smoke test now repeats the detail
+  API check for every published scheme, so this cannot regress silently.
+- Scheme history parsing was hardened so a malformed or already-parsed
+  `changed_fields` value cannot break a public detail page.
 
 ### 9.4 Official-link check
 
-`npm run check` checked 41 unique official URLs:
+`npm run check` checked **42 unique official URLs** from 44 published schemes:
 
-- 17 returned HTTP 200.
-- 2 returned HTTP 403 to automated clients (PM Surya Ghar, PMMVY); these
-  portals need manual confirmation in a browser.
-- 1 URL was a 404 (India.gov.in Sukanya Samriddhi spotlight). It was replaced
-  with official NSI and India Post URLs; both returned 200.
+- 19 returned HTTP 200.
+- 2 returned HTTP 403 to automated clients (PM Surya Ghar and PMMVY); open
+  these manually in a browser to confirm.
 - 21 were unreachable from the verification network because of DNS failures,
   legacy TLS renegotiation, certificate-chain issues or timeouts. Examples:
   `socialregistry.wb.gov.in`, `jaibangla.wb.gov.in`,
   `yubasathi.wb.gov.in`, `pmjay.gov.in`, `pmkisan.gov.in`,
-  `jansuraksha.gov.in`, `nsap.gov.in` and several West Bengal portals.
+  `jansuraksha.gov.in`, `nsap.gov.in`, `nsiindia.gov.in` and several other
+  West Bengal portals.
+- No URL returned a final 404 in this run. The earlier India.gov.in Sukanya
+  Samriddhi spotlight 404 was replaced by the official National Savings
+  Institute and India Post pages; India Post returned 200 and the NSI page
+  still needs a manual browser check because its certificate chain is rejected
+  by the automated checker.
 
 “Unreachable from this network” is **not** proof that a scheme is unavailable.
 The link checker reports these for manual review.
@@ -504,7 +518,12 @@ The historical `docs/PROJECT_DOCUMENTATION.md` is retained for reference.
    upload/download and audit history were tested locally; production admin
    testing was limited to login and read-only dashboard APIs to avoid altering
    live data.
-10. **Government approval is always final.** SchemeSeeker is an informational
+10. **Final commit must be deployed.** Production currently runs `d938ae2`.
+    The final local fix for the `jai-bangla-widow-pension` detail API and the
+    new all-scheme smoke check are uncommitted. Push the final commit and
+    re-run `SMOKE_BASE_URL=https://govscheme-finder.vercel.app npm test` to
+    confirm 20/20 on production.
+11. **Government approval is always final.** SchemeSeeker is an informational
     tool, not an approval service.
 
 ---
@@ -523,7 +542,7 @@ The historical `docs/PROJECT_DOCUMENTATION.md` is retained for reference.
 | `services/schemes.js` | Cached public queries, search/filter/sort, detail. |
 | `services/eligibility.js` | Eligibility rules, caveats, validation and result grouping. |
 | `routes/admin.js` | Admin CRUD, verification, documents, source checks and audit. |
-| `scripts/smoke-test.js` | Read-only 19-check smoke test. |
+| `scripts/smoke-test.js` | Read-only 20-check smoke test, including all 44 detail APIs. |
 | `scripts/check-links.js` | Official-link checker. |
 | `scripts/source-check.js` | Human-review source hash checker. |
 | `public/js/common.js` | Shared i18n, header/session UI, search, cards and helpers. |
