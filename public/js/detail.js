@@ -227,7 +227,7 @@
     if (scheme.verification_status === 'verified') {
       note = `<div class="verification-note ok"><strong><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i>${SS.escapeHtml(SS.t('verified'))}</strong><br>${SS.escapeHtml(scheme.verification_notes || SS.t('detailVerifiedOn') + ' ' + SS.formatDate(scheme.last_verified_at))}</div>`;
     } else if (scheme.verification_status === 'partially_verified') {
-      note = `<div class="verification-note"><strong><i class="bi bi-exclamation-diamond-fill me-1" aria-hidden="true"></i>${SS.escapeHtml(SS.t('partiallyVerified'))}</strong><br>${SS.escapeHtml(SS.t('detailPartiallyVerified'))}${has(scheme.verification_notes) ? `<br>${SS.escapeHtml(scheme.verification_notes)}` : ''}</div>`;
+      note = `<div class="verification-note"><strong><i class="bi bi-exclamation-diamond-fill me-1" aria-hidden="true"></i>${SS.escapeHtml(SS.t('partiallyVerified'))}</strong><br><span class="badge-soft badge-partial mb-2"><i class="bi bi-info-circle" aria-hidden="true"></i>${SS.escapeHtml(SS.t('detailNotVerified'))}</span><br>${SS.escapeHtml(SS.t('detailPartiallyVerified'))}${has(scheme.verification_notes) ? `<br>${SS.escapeHtml(scheme.verification_notes)}` : ''}</div>`;
     } else if (scheme.verification_status === 'stale') {
       note = `<div class="verification-note"><strong><i class="bi bi-clock-history me-1" aria-hidden="true"></i>${SS.escapeHtml(SS.t('stale'))}</strong><br>${SS.escapeHtml(SS.t('detailStale'))}</div>`;
     } else {

@@ -89,6 +89,7 @@ scheme/
   public/                   CSS, page scripts, self-hosted vendor assets
   docs/FINAL-REPORT.md      Upgrade, verification and deployment report
   vercel.json               Vercel function/rewrite configuration
+  .vercelignore             Deployment upload exclusions
 ```
 
 ## Local setup
